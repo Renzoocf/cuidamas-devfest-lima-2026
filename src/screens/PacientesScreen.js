@@ -8,83 +8,133 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { AlertTriangle, MapPin, Sparkles, User } from "lucide-react-native";
+import {
+  AlertTriangle,
+  Check,
+  MapPin,
+  Sparkles,
+  User,
+} from "lucide-react-native";
 import datosAbiertos from "../data/cuidamas_datos_abiertos.json";
 import StatusBadge from "../components/StatusBadge";
-import { COLORS, RADIUS, SHADOW } from "../constants/theme";
+import { useThemeTokens } from "../constants/theme";
+import { lugar, meses, titulo } from "../utils/formato";
+
+const TOTAL_CONTROLES = 11;
 
 const FILTROS = [
-  { id: "TODOS", label: "Todos (20)" },
-  { id: "INCOMPLETOS", label: "Incompletos (12)" },
-  { id: "COMPLETOS", label: "Completos (8)" },
-  { id: "DENGUE", label: "Zona Dengue" },
+  { id: "TODOS", label: "Todos" },
+  { id: "INCOMPLETOS", label: "Incompletos" },
+  { id: "COMPLETOS", label: "Completos" },
+  { id: "DENGUE", label: "Zona dengue", Icon: AlertTriangle },
 ];
+
+// Cantidad que muestra cada chip (solo presentación; el filtrado no cambia).
+const PACIENTES = datosAbiertos.pacientes_demo;
+const CONTEO_FILTRO = {
+  TODOS: PACIENTES.length,
+  INCOMPLETOS: PACIENTES.filter((p) => p.estado_cred === "INCOMPLETO").length,
+  COMPLETOS: PACIENTES.filter((p) => p.estado_cred === "COMPLETO").length,
+  DENGUE: PACIENTES.filter((p) => p.zona_priorizada_dengue).length,
+};
+
+function Dato({ etiqueta, valor, styles }) {
+  return (
+    <View style={styles.dato}>
+      <Text style={styles.datoLabel}>{etiqueta}</Text>
+      <Text style={styles.datoValor} numberOfLines={2}>
+        {valor}
+      </Text>
+    </View>
+  );
+}
 
 const PacienteCard = React.memo(function PacienteCard({
   item,
   onAnalizarPaciente,
   onVerPerfilPaciente,
 }) {
+  const { COLORS, SHADOW, styles } = useThemeTokens(makeStyles);
   const esIncompleto = item.estado_cred === "INCOMPLETO";
+  const pendientes = item.historial_cred
+    .filter((c) => !c.completado)
+    .map((c) => c.mes);
 
   return (
     <View style={[styles.card, SHADOW.card]}>
+      {/* Encabezado: nombre, lugar y estado */}
       <View style={styles.cardHeader}>
         <View style={{ flex: 1 }}>
-          <Text style={styles.patientName}>
-            {item.alias} <Text style={styles.patientId}>({item.id})</Text>
-          </Text>
+          <Text style={styles.patientName}>{item.alias}</Text>
+          <Text style={styles.patientId}>{item.id}</Text>
           <View style={styles.locationRow}>
-            <MapPin size={13} color={COLORS.textMuted} />
-            <Text style={styles.locationText}>
-              {item.provincia} · {item.distrito}
+            <MapPin size={14} color={COLORS.textMuted} />
+            <Text style={styles.locationText} numberOfLines={1}>
+              {lugar(item.distrito, item.provincia)}
             </Text>
           </View>
         </View>
 
         <StatusBadge
-          label={esIncompleto ? "CRED Incompleto" : "CRED Completo"}
+          label={esIncompleto ? "Incompleto" : "Completo"}
           variant={esIncompleto ? "warning" : "success"}
+          icon={
+            esIncompleto ? (
+              <AlertTriangle size={12} color={COLORS.warning} />
+            ) : (
+              <Check size={12} color={COLORS.emeraldDark} />
+            )
+          }
         />
       </View>
 
-      <View style={styles.metaRow}>
-        <Text style={styles.metaText}>
-          Seguro: <Text style={styles.metaBold}>{item.seguro}</Text>
-        </Text>
-        <Text style={styles.metaText}>
-          Edad: <Text style={styles.metaBold}>{item.edad_meses} meses</Text>
-        </Text>
-        <Text style={styles.metaText}>
-          Controles:{" "}
-          <Text style={styles.metaBold}>{item.controles_completados}/11</Text>
-        </Text>
+      {/* Datos de la ficha en pares etiqueta/valor */}
+      <View style={styles.datosGrid}>
+        <Dato etiqueta="Edad" valor={meses(item.edad_meses)} styles={styles} />
+        <Dato etiqueta="Seguro" valor={titulo(item.seguro)} styles={styles} />
+        <Dato
+          etiqueta="Establecimiento de origen"
+          valor={titulo(item.establecimiento_origen)}
+          styles={styles}
+        />
+        <Dato
+          etiqueta="Categoría"
+          valor={item.categoria_establecimiento}
+          styles={styles}
+        />
       </View>
 
-      <Text style={styles.estText} numberOfLines={1}>
-        IPRESS origen: {item.establecimiento_origen} (
-        {item.categoria_establecimiento})
-      </Text>
-
       {item.zona_priorizada_dengue && (
-        <View style={styles.dengueWrap}>
-          <StatusBadge
-            label="Zona priorizada Dengue / Fiebre Amarilla"
-            variant="danger"
-            icon={<AlertTriangle size={12} color={COLORS.danger} />}
-          />
-        </View>
+        <StatusBadge
+          label="Zona de dengue y fiebre amarilla"
+          variant="danger"
+          icon={<AlertTriangle size={12} color={COLORS.danger} />}
+        />
       )}
 
-      {/* Tira visual de 11 controles mensuales CRED */}
-      <View style={styles.timelineBlock}>
-        <Text style={styles.timelineLabel}>Historial CRED (Mes 1 al 11)</Text>
+      {/* Tira de los 11 controles mensuales CRED */}
+      <View
+        style={styles.timelineBlock}
+        accessible
+        accessibilityLabel={`Controles CRED: ${item.controles_completados} de ${TOTAL_CONTROLES}.${
+          pendientes.length
+            ? ` Pendientes los meses ${pendientes.join(", ")}.`
+            : " Todos al día."
+        }`}
+      >
+        <View style={styles.timelineHeader}>
+          <Text style={styles.timelineTitle}>Controles CRED</Text>
+          <Text style={styles.timelineCount}>
+            {item.controles_completados} de {TOTAL_CONTROLES}
+          </Text>
+        </View>
+
         <View style={styles.timelineRow}>
           {item.historial_cred.map((ctrl) => (
             <View
               key={ctrl.mes}
               style={[
-                styles.monthPill,
+                styles.monthCell,
                 ctrl.completado ? styles.monthDone : styles.monthMissing,
               ]}
             >
@@ -101,6 +151,20 @@ const PacienteCard = React.memo(function PacienteCard({
             </View>
           ))}
         </View>
+
+        <View style={styles.legendRow}>
+          <Text style={styles.legendText}>Mes de vida 1 al 11</Text>
+          <View style={styles.legendItems}>
+            <View style={styles.legendItem}>
+              <View style={[styles.legendSwatch, styles.monthDone]} />
+              <Text style={styles.legendText}>Hecho</Text>
+            </View>
+            <View style={styles.legendItem}>
+              <View style={[styles.legendSwatch, styles.monthMissing]} />
+              <Text style={styles.legendText}>Pendiente</Text>
+            </View>
+          </View>
+        </View>
       </View>
 
       <View style={styles.actionsRow}>
@@ -108,18 +172,22 @@ const PacienteCard = React.memo(function PacienteCard({
           style={styles.profileButton}
           onPress={() => onVerPerfilPaciente?.(item)}
           activeOpacity={0.85}
+          accessibilityRole="button"
+          accessibilityLabel={`Ver ficha de ${item.alias}`}
         >
-          <User size={15} color={COLORS.primary} />
-          <Text style={styles.profileButtonText}>Ficha CRED</Text>
+          <User size={18} color={COLORS.primary} />
+          <Text style={styles.profileButtonText}>Ver ficha</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
           style={styles.aiButton}
           onPress={() => onAnalizarPaciente(item)}
           activeOpacity={0.85}
+          accessibilityRole="button"
+          accessibilityLabel={`Plan con IA para ${item.alias}`}
         >
-          <Sparkles size={15} color="#FFFFFF" />
-          <Text style={styles.aiButtonText}>Plan IA</Text>
+          <Sparkles size={18} color={COLORS.onPrimary} />
+          <Text style={styles.aiButtonText}>Plan con IA</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -130,6 +198,7 @@ export default function PacientesScreen({
   onAnalizarPaciente,
   onVerPerfilPaciente,
 }) {
+  const { COLORS, styles } = useThemeTokens(makeStyles);
   const [filtro, setFiltro] = useState("TODOS");
 
   const pacientesFiltrados = useMemo(() => {
@@ -167,15 +236,29 @@ export default function PacientesScreen({
         >
           {FILTROS.map((f) => {
             const activo = filtro === f.id;
+            const Icon = f.Icon;
             return (
               <TouchableOpacity
                 key={f.id}
                 style={[styles.chip, activo && styles.chipActive]}
                 onPress={() => setFiltro(f.id)}
                 activeOpacity={0.8}
+                accessibilityRole="button"
+                accessibilityState={{ selected: activo }}
               >
+                {Icon && (
+                  <Icon
+                    size={14}
+                    color={activo ? COLORS.onPrimary : COLORS.textSecondary}
+                  />
+                )}
                 <Text style={[styles.chipText, activo && styles.chipTextActive]}>
                   {f.label}
+                </Text>
+                <Text
+                  style={[styles.chipCount, activo && styles.chipTextActive]}
+                >
+                  {CONTEO_FILTRO[f.id]}
                 </Text>
               </TouchableOpacity>
             );
@@ -198,173 +281,228 @@ export default function PacientesScreen({
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-  },
-  filterContainer: {
-    backgroundColor: COLORS.surface,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-    paddingVertical: 10,
-  },
-  filterScroll: {
-    paddingHorizontal: 16,
-    gap: 8,
-  },
-  chip: {
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: RADIUS.full,
-    backgroundColor: "#F1F5F9",
-    borderWidth: 1,
-    borderColor: COLORS.border,
-  },
-  chipActive: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
-  },
-  chipText: {
-    fontSize: 12,
-    fontWeight: "700",
-    color: COLORS.textSecondary,
-  },
-  chipTextActive: {
-    color: "#FFFFFF",
-  },
-  listContent: {
-    padding: 16,
-    paddingBottom: 28,
-    gap: 12,
-  },
-  card: {
-    backgroundColor: COLORS.surface,
-    borderRadius: RADIUS.lg,
-    padding: 15,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    gap: 10,
-  },
-  cardHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
-    gap: 8,
-  },
-  patientName: {
-    fontSize: 16,
-    fontWeight: "800",
-    color: COLORS.textPrimary,
-  },
-  patientId: {
-    fontSize: 12,
-    fontWeight: "600",
-    color: COLORS.textMuted,
-  },
-  locationRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-    marginTop: 3,
-  },
-  locationText: {
-    fontSize: 12,
-    color: COLORS.textSecondary,
-    fontWeight: "600",
-  },
-  metaRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 12,
-  },
-  metaText: {
-    fontSize: 12,
-    color: COLORS.textMuted,
-  },
-  metaBold: {
-    color: COLORS.textPrimary,
-    fontWeight: "700",
-  },
-  estText: {
-    fontSize: 12,
-    color: COLORS.textSecondary,
-  },
-  dengueWrap: {
-    marginTop: -2,
-  },
-  timelineBlock: {
-    gap: 6,
-  },
-  timelineLabel: {
-    fontSize: 11,
-    fontWeight: "700",
-    color: COLORS.textMuted,
-  },
-  timelineRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    gap: 4,
-  },
-  monthPill: {
-    flex: 1,
-    height: 24,
-    borderRadius: 6,
-    alignItems: "center",
-    justifyContent: "center",
-    borderWidth: 1,
-  },
-  monthDone: {
-    backgroundColor: COLORS.emeraldSoft,
-    borderColor: "#A7F3D0",
-  },
-  monthMissing: {
-    backgroundColor: COLORS.dangerSoft,
-    borderColor: "#FECACA",
-  },
-  monthText: {
-    fontSize: 11,
-    fontWeight: "700",
-  },
-  monthTextDone: {
-    color: COLORS.emeraldDark,
-  },
-  monthTextMissing: {
-    color: COLORS.danger,
-  },
-  actionsRow: {
-    flexDirection: "row",
-    gap: 10,
-    marginTop: 2,
-  },
-  profileButton: {
-    flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 6,
-    backgroundColor: COLORS.primarySoft,
-    paddingVertical: 11,
-    borderRadius: RADIUS.md,
-  },
-  profileButtonText: {
-    color: COLORS.primary,
-    fontSize: 13,
-    fontWeight: "700",
-  },
-  aiButton: {
-    flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 6,
-    backgroundColor: COLORS.primary,
-    paddingVertical: 11,
-    borderRadius: RADIUS.md,
-  },
-  aiButtonText: {
-    color: "#FFFFFF",
-    fontSize: 13,
-    fontWeight: "700",
-  },
-});
+const makeStyles = ({ theme, COLORS, RADIUS, TYPE }) => {
+  const chipAlto = theme.touch.min >= 56 ? 44 : 36;
+  return StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: COLORS.background,
+    },
+
+    // Filtros
+    filterContainer: {
+      backgroundColor: COLORS.surface,
+      borderBottomWidth: 1,
+      borderBottomColor: COLORS.border,
+      paddingVertical: 12,
+    },
+    filterScroll: {
+      paddingHorizontal: 16,
+      gap: 8,
+    },
+    chip: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 6,
+      minHeight: chipAlto,
+      paddingHorizontal: 14,
+      borderRadius: RADIUS.full,
+      backgroundColor: COLORS.surface,
+      borderWidth: 1,
+      borderColor: COLORS.border,
+    },
+    chipActive: {
+      backgroundColor: COLORS.primary,
+      borderColor: COLORS.primary,
+    },
+    chipText: {
+      ...TYPE.label,
+      color: COLORS.textSecondary,
+    },
+    chipTextActive: {
+      color: COLORS.onPrimary,
+    },
+    chipCount: {
+      ...TYPE.caption,
+      fontWeight: "700",
+      color: COLORS.textMuted,
+    },
+
+    listContent: {
+      padding: 16,
+      paddingBottom: 28,
+      gap: 12,
+    },
+
+    // Tarjeta
+    card: {
+      backgroundColor: COLORS.surface,
+      borderRadius: RADIUS.lg,
+      padding: 16,
+      borderWidth: 1,
+      borderColor: COLORS.border,
+      gap: 12,
+    },
+    cardHeader: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "flex-start",
+      gap: 8,
+    },
+    patientName: {
+      ...TYPE.subtitle,
+      color: COLORS.textPrimary,
+    },
+    patientId: {
+      ...TYPE.caption,
+      color: COLORS.textMuted,
+    },
+    locationRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 4,
+      marginTop: 4,
+    },
+    locationText: {
+      ...TYPE.caption,
+      flexShrink: 1,
+      color: COLORS.textSecondary,
+    },
+
+    // Pares etiqueta/valor (grilla de 2 columnas)
+    datosGrid: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      rowGap: 10,
+      paddingVertical: 12,
+      borderTopWidth: 1,
+      borderBottomWidth: 1,
+      borderColor: COLORS.surfaceMuted,
+    },
+    dato: {
+      width: "50%",
+      paddingRight: 8,
+    },
+    datoLabel: {
+      ...TYPE.caption,
+      color: COLORS.textMuted,
+    },
+    datoValor: {
+      ...TYPE.bodyStrong,
+      color: COLORS.textPrimary,
+    },
+
+    // Tira CRED
+    timelineBlock: {
+      gap: 8,
+    },
+    timelineHeader: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "baseline",
+      gap: 8,
+    },
+    timelineTitle: {
+      ...TYPE.label,
+      color: COLORS.textPrimary,
+    },
+    timelineCount: {
+      ...TYPE.bodyStrong,
+      fontWeight: "700",
+      color: COLORS.textPrimary,
+    },
+    timelineRow: {
+      flexDirection: "row",
+      gap: 3,
+    },
+    monthCell: {
+      flex: 1,
+      height: 32,
+      borderRadius: RADIUS.sm,
+      alignItems: "center",
+      justifyContent: "center",
+      borderWidth: 1,
+    },
+    monthDone: {
+      backgroundColor: COLORS.emeraldSoft,
+      borderColor: COLORS.emeraldDark,
+    },
+    monthMissing: {
+      backgroundColor: COLORS.surface,
+      borderColor: COLORS.danger,
+      borderStyle: "dashed",
+    },
+    monthText: {
+      ...TYPE.caption,
+      fontWeight: "700",
+    },
+    monthTextDone: {
+      color: COLORS.emeraldDark,
+    },
+    monthTextMissing: {
+      color: COLORS.danger,
+    },
+    legendRow: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      justifyContent: "space-between",
+      alignItems: "center",
+      gap: 8,
+    },
+    legendItems: {
+      flexDirection: "row",
+      gap: 12,
+    },
+    legendItem: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 4,
+    },
+    legendSwatch: {
+      width: 14,
+      height: 14,
+      borderRadius: 3,
+      borderWidth: 1,
+    },
+    legendText: {
+      ...TYPE.caption,
+      color: COLORS.textMuted,
+    },
+
+    // Acciones
+    actionsRow: {
+      flexDirection: "row",
+      gap: 12,
+    },
+    profileButton: {
+      flex: 1,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 8,
+      minHeight: theme.touch.min,
+      backgroundColor: COLORS.primarySoft,
+      borderRadius: RADIUS.md,
+    },
+    profileButtonText: {
+      ...TYPE.label,
+      fontWeight: "700",
+      color: COLORS.primary,
+    },
+    aiButton: {
+      flex: 1,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 8,
+      minHeight: theme.touch.min,
+      backgroundColor: COLORS.primary,
+      borderRadius: RADIUS.md,
+    },
+    aiButtonText: {
+      ...TYPE.label,
+      fontWeight: "700",
+      color: COLORS.onPrimary,
+    },
+  });
+};

@@ -10,44 +10,12 @@ import {
 import { WebView } from "react-native-webview";
 import { Eye, EyeOff, MapPin, Navigation } from "lucide-react-native";
 import StatusBadge from "./StatusBadge";
-import { COLORS, RADIUS, SHADOW } from "../constants/theme";
+import { useThemeTokens } from "../constants/theme";
 
-// Coordenadas reales (lat, lng) de distritos y capitales de provincia en Junín, Perú
-const COORD_DISTRITOS = {
-  HUANCAYO: { lat: -12.0651, lng: -75.2049 },
-  "EL TAMBO": { lat: -12.0439, lng: -75.2175 },
-  CHILCA: { lat: -12.0836, lng: -75.2067 },
-  HUANCAN: { lat: -12.1092, lng: -75.2058 },
-  PILCOMAYO: { lat: -12.0489, lng: -75.2478 },
-  SAPALLANGA: { lat: -12.1389, lng: -75.1589 },
-  SATIPO: { lat: -11.2528, lng: -74.6386 },
-  MAZAMARI: { lat: -11.3264, lng: -74.5311 },
-  PANGOA: { lat: -11.4283, lng: -74.4878 },
-  "RIO NEGRO": { lat: -11.2089, lng: -74.6561 },
-  "RIO TAMBO": { lat: -11.1636, lng: -74.2414 },
-  COVIRIALI: { lat: -11.2817, lng: -74.6189 },
-  CHANCHAMAYO: { lat: -11.0558, lng: -75.3289 },
-  "LA MERCED": { lat: -11.0558, lng: -75.3289 },
-  "SAN RAMON": { lat: -11.1244, lng: -75.3578 },
-  PICHANAQUI: { lat: -10.9258, lng: -74.8722 },
-  PERENE: { lat: -10.9469, lng: -75.2267 },
-  "SAN LUIS DE SHUARO": { lat: -10.8922, lng: -75.2869 },
-  TARMA: { lat: -11.4189, lng: -75.6897 },
-  ACOBAMBA: { lat: -11.3514, lng: -75.6572 },
-  PALCA: { lat: -11.3489, lng: -75.5578 },
-  JAUJA: { lat: -11.7758, lng: -75.4966 },
-  YAUYOS: { lat: -11.7867, lng: -75.5056 },
-  CONCEPCION: { lat: -11.9186, lng: -75.3128 },
-  CHUPACA: { lat: -12.0606, lng: -75.2886 },
-  JUNIN: { lat: -11.1589, lng: -75.9931 },
-  CARHUAMAYO: { lat: -10.9167, lng: -76.0467 },
-  YAULI: { lat: -11.5194, lng: -75.8994 },
-  "LA OROYA": { lat: -11.5194, lng: -75.8994 },
-  "SANTA ROSA DE SACCO": { lat: -11.5297, lng: -75.9156 },
-};
+import { COORD_DISTRITOS } from "../utils/geo";
 
-// HTML cargado UNA sola vez: actualiza pines sin recargar el WebView ni volver a bajar tiles
-const HTML_MAPA_BASE = `<!DOCTYPE html>
+// HTML cargado una vez por tema: actualiza pines sin recargar el WebView ni volver a bajar tiles
+const construirHtmlMapa = (COLORS) => `<!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8" />
@@ -56,8 +24,8 @@ const HTML_MAPA_BASE = `<!DOCTYPE html>
   <style>
     html, body, #map { margin: 0; padding: 0; width: 100%; height: 100%; font-family: system-ui, -apple-system, sans-serif; }
     .leaflet-popup-content { font-size: 12px; line-height: 1.35; margin: 8px 10px; }
-    .popup-title { font-weight: 800; color: #0B3D91; margin-bottom: 2px; }
-    .popup-meta { color: #475569; font-size: 11px; }
+    .popup-title { font-weight: 800; color: ${COLORS.primary}; margin-bottom: 2px; }
+    .popup-meta { color: ${COLORS.textSecondary}; font-size: 11px; }
   </style>
 </head>
 <body>
@@ -83,7 +51,7 @@ const HTML_MAPA_BASE = `<!DOCTYPE html>
 
       marcadores.forEach(function(m) {
         var esActivo = m.renipress === activoId;
-        var color = esActivo ? "#10B981" : (m.dengue ? "#DC2626" : "#0B3D91");
+        var color = esActivo ? "${COLORS.emerald}" : (m.dengue ? "${COLORS.danger}" : "${COLORS.primary}");
 
         var marker = L.circleMarker([m.lat, m.lng], {
           radius: esActivo ? 10 : 7,
@@ -167,6 +135,9 @@ function MapaCentrosJunin({
   centroSeleccionado,
   onSeleccionarCentro,
 }) {
+  const { COLORS, SHADOW, styles } = useThemeTokens(makeStyles);
+  // El HTML del mapa depende del tema: se regenera solo si cambia la paleta.
+  const htmlMapa = useMemo(() => construirHtmlMapa(COLORS), [COLORS]);
   const [mostrarMapa, setMostrarMapa] = useState(true);
   const webViewRef = useRef(null);
   const iframeRef = useRef(null);
@@ -271,7 +242,7 @@ function MapaCentrosJunin({
             <iframe
               ref={iframeRef}
               title="Mapa IPRESS Junín"
-              srcDoc={HTML_MAPA_BASE}
+              srcDoc={htmlMapa}
               onLoad={sincronizarMapa}
               style={{
                 width: "100%",
@@ -284,7 +255,7 @@ function MapaCentrosJunin({
             <WebView
               ref={webViewRef}
               originWhitelist={["*"]}
-              source={{ html: HTML_MAPA_BASE }}
+              source={{ html: htmlMapa }}
               style={styles.webview}
               javaScriptEnabled
               domStorageEnabled
@@ -336,7 +307,8 @@ function MapaCentrosJunin({
 
 export default React.memo(MapaCentrosJunin);
 
-const styles = StyleSheet.create({
+const makeStyles = ({ COLORS, RADIUS, SHADOW }) =>
+  StyleSheet.create({
   container: {
     backgroundColor: COLORS.surface,
     borderRadius: RADIUS.lg,
@@ -351,7 +323,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingHorizontal: 12,
     paddingVertical: 8,
-    backgroundColor: "#F8FAFC",
+    backgroundColor: COLORS.background,
     borderBottomWidth: 1,
     borderBottomColor: COLORS.border,
   },
@@ -377,11 +349,11 @@ const styles = StyleSheet.create({
   mapWrapper: {
     position: "relative",
     height: 215,
-    backgroundColor: "#EAF2F8",
+    backgroundColor: COLORS.primarySoft,
   },
   webview: {
     flex: 1,
-    backgroundColor: "#EAF2F8",
+    backgroundColor: COLORS.primarySoft,
   },
   legendPill: {
     position: "absolute",

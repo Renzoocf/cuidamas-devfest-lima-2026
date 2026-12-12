@@ -27,7 +27,9 @@ import {
   TrendingUp,
 } from "lucide-react-native";
 import StatusBadge from "../components/StatusBadge";
-import { COLORS, RADIUS, SHADOW } from "../constants/theme";
+import { useThemeTokens } from "../constants/theme";
+import { describirCategoria } from "../constants/ipress";
+import { lugar, meses, num, titulo } from "../utils/formato";
 
 const HITOS_VACUNACION_MINSA = [
   {
@@ -78,13 +80,14 @@ function evaluarEstadoHito(hito, paciente) {
       (c) => c.mes === hito.edadMeses
     );
     if (ctrl?.completado) {
-      return { estado: "APLICADA", label: "Al día", variant: "success" };
+      return { estado: "APLICADA", label: "Aplicada", variant: "success" };
     }
     if (paciente.edad_meses >= hito.edadMeses) {
       return {
         estado: "PENDIENTE",
-        label: "Pendiente / Verificar",
+        label: "Pendiente",
         variant: "warning",
+        motivo: "Verificar en el establecimiento si ya fue aplicada.",
       };
     }
     return { estado: "PROXIMA", label: "Próxima", variant: "info" };
@@ -93,8 +96,9 @@ function evaluarEstadoHito(hito, paciente) {
   if (hito.soloEndemica && paciente.zona_priorizada_dengue) {
     return {
       estado: "PRIORITARIA",
-      label: "Prioritaria (Zona Dengue/FA)",
+      label: "Prioritaria",
       variant: "danger",
+      motivo: "Zona priorizada de Dengue y Fiebre Amarilla.",
     };
   }
 
@@ -105,12 +109,24 @@ function evaluarEstadoHito(hito, paciente) {
   };
 }
 
+// Par etiqueta / valor de la ficha (grilla de 2 columnas).
+function Dato({ etiqueta, valor, detalle, ancho = false, styles }) {
+  return (
+    <View style={[styles.dato, ancho && styles.datoAncho]}>
+      <Text style={styles.datoEtiqueta}>{etiqueta}</Text>
+      <Text style={styles.datoValor}>{valor}</Text>
+      {detalle ? <Text style={styles.datoDetalle}>{detalle}</Text> : null}
+    </View>
+  );
+}
+
 export default function PerfilPacienteScreen({
   paciente,
   onVolver = null,
   onAnalizarConIA,
   esVistaPersonal = false,
 }) {
+  const { COLORS, SHADOW, styles } = useThemeTokens(makeStyles);
   const [fotoUri, setFotoUri] = useState(null);
 
   const esquemaEvaluado = useMemo(
@@ -181,14 +197,13 @@ export default function PerfilPacienteScreen({
           style={styles.backBtn}
           onPress={onVolver}
           activeOpacity={0.8}
+          accessibilityRole="button"
         >
-          <ArrowLeft size={16} color={COLORS.primary} />
+          <ArrowLeft size={18} color={COLORS.primary} />
           <Text style={styles.backText}>Volver a pacientes</Text>
         </TouchableOpacity>
       ) : esVistaPersonal ? (
-        <Text style={styles.personalBannerTitle}>
-          Mi Carné Digital CRED y Vacunación
-        </Text>
+        <Text style={styles.personalBannerTitle}>Mi carné de salud</Text>
       ) : null}
 
       {/* Tarjeta de perfil con foto */}
@@ -198,92 +213,98 @@ export default function PerfilPacienteScreen({
             style={styles.avatarWrap}
             onPress={cambiarFoto}
             activeOpacity={0.85}
+            accessibilityRole="button"
+            accessibilityLabel="Cambiar foto"
           >
             {fotoUri ? (
               <Image source={{ uri: fotoUri }} style={styles.avatarImg} />
             ) : (
-              <View
-                style={[
-                  styles.avatarFallback,
-                  {
-                    backgroundColor: esF ? "#FCE7F3" : COLORS.primarySoft,
-                  },
-                ]}
-              >
-                <Text
-                  style={[
-                    styles.avatarInitials,
-                    { color: esF ? "#BE185D" : COLORS.primary },
-                  ]}
-                >
-                  {iniciales}
-                </Text>
+              <View style={styles.avatarFallback}>
+                <Text style={styles.avatarInitials}>{iniciales}</Text>
               </View>
             )}
             <View style={styles.cameraPill}>
-              <Camera size={12} color="#FFFFFF" />
+              <Camera size={12} color={COLORS.onPrimary} />
             </View>
           </TouchableOpacity>
 
           <View style={styles.profileInfo}>
-            <View style={styles.nameRow}>
-              <Text style={styles.patientName}>{paciente.alias}</Text>
-              <StatusBadge label={paciente.id} variant="neutral" />
-            </View>
-            <Text style={styles.profileMeta}>
-              Edad: {paciente.edad_meses} meses · Sexo:{" "}
-              {esF ? "Femenino" : "Masculino"}
-            </Text>
-            <Text style={styles.profileMeta}>
-              Seguro: {paciente.seguro} · Peso nac.:{" "}
-              {paciente.peso_nacimiento_g
-                ? `${paciente.peso_nacimiento_g} g`
-                : "N/D"}
-            </Text>
+            <Text style={styles.patientName}>{paciente.alias}</Text>
             <View style={styles.locRow}>
-              <MapPin size={12} color={COLORS.textMuted} />
+              <MapPin size={14} color={COLORS.textMuted} />
               <Text style={styles.locText}>
-                {paciente.provincia} · {paciente.distrito}
+                {lugar(paciente.distrito, paciente.provincia)}
               </Text>
             </View>
+            <StatusBadge label={paciente.id} variant="neutral" />
           </View>
         </View>
 
-        {paciente.zona_priorizada_dengue && (
-          <StatusBadge
-            label="Residencia en zona priorizada Dengue / Fiebre Amarilla"
-            variant="danger"
-            icon={<AlertTriangle size={12} color={COLORS.danger} />}
+        <View style={styles.datosGrid}>
+          <Dato styles={styles} etiqueta="Edad" valor={meses(paciente.edad_meses)} />
+          <Dato styles={styles} etiqueta="Sexo" valor={esF ? "Femenino" : "Masculino"} />
+          <Dato styles={styles} etiqueta="Seguro" valor={titulo(paciente.seguro)} />
+          <Dato
+            styles={styles}
+            etiqueta="Peso al nacer"
+            valor={
+              paciente.peso_nacimiento_g
+                ? `${num(paciente.peso_nacimiento_g)} g`
+                : "Sin dato"
+            }
           />
-        )}
+          <Dato
+            styles={styles}
+            ancho
+            etiqueta="Establecimiento de origen"
+            valor={titulo(paciente.establecimiento_origen)}
+            detalle={
+              paciente.categoria_establecimiento
+                ? `${describirCategoria(paciente.categoria_establecimiento)} · ${paciente.categoria_establecimiento}`
+                : null
+            }
+          />
+        </View>
 
-        <Text style={styles.ipressText}>
-          Establecimiento de origen: {paciente.establecimiento_origen} (
-          {paciente.categoria_establecimiento})
-        </Text>
+        {paciente.zona_priorizada_dengue && (
+          <View style={styles.zonaAlerta}>
+            <AlertTriangle size={16} color={COLORS.danger} />
+            <Text style={styles.zonaAlertaText}>
+              Vive en zona priorizada de Dengue y Fiebre Amarilla.
+            </Text>
+          </View>
+        )}
       </View>
 
-      {/* Diagrama de crecimiento y seguimiento CRED (SVG) */}
+      {/* Diagrama de seguimiento CRED (SVG) */}
       <View style={[styles.card, SHADOW.card]}>
         <View style={styles.sectionHeader}>
           <View style={styles.titleIconRow}>
-            <TrendingUp size={17} color={COLORS.emeraldDark} />
-            <Text style={styles.sectionTitle}>
-              Curva de seguimiento CRED (Mes 1–11)
-            </Text>
+            <TrendingUp size={18} color={COLORS.emeraldDark} />
+            <View style={{ flexShrink: 1 }}>
+              <Text style={styles.sectionTitle}>Controles CRED</Text>
+              <Text style={styles.sectionSub}>
+                Del mes 1 al 11, frente a la meta MINSA
+              </Text>
+            </View>
           </View>
           <StatusBadge
-            label={`${paciente.controles_completados}/11 (${porcentajeProgreso}%)`}
+            label={`${paciente.controles_completados} de 11`}
             variant={
               paciente.estado_cred === "COMPLETO" ? "success" : "warning"
             }
           />
         </View>
 
-        <Svg width="100%" height={138} viewBox="0 0 305 138">
+        <Svg
+          width="100%"
+          height={150}
+          viewBox="0 0 305 140"
+          accessibilityLabel={`Curva de controles CRED: ${paciente.controles_completados} de 11 completados`}
+        >
           {/* Ejes */}
-          <Line x1="30" y1="20" x2="30" y2="114" stroke="#CBD5E1" strokeWidth="1.2" />
-          <Line x1="30" y1="114" x2="290" y2="114" stroke="#CBD5E1" strokeWidth="1.2" />
+          <Line x1="30" y1="20" x2="30" y2="114" stroke={COLORS.border} strokeWidth="1.2" />
+          <Line x1="30" y1="114" x2="290" y2="114" stroke={COLORS.border} strokeWidth="1.2" />
 
           {/* Banda de referencia ideal OMS/MINSA */}
           <Path
@@ -320,25 +341,26 @@ export default function PerfilPacienteScreen({
                 cy={pt.y}
                 r="4"
                 fill={pt.completado ? COLORS.emerald : COLORS.danger}
-                stroke="#FFFFFF"
+                stroke={COLORS.surface}
                 strokeWidth="1.2"
               />
               <SvgText
-                x={pt.x - 3}
-                y="129"
-                fontSize="9"
-                fontWeight="700"
-                fill="#64748B"
+                x={pt.x}
+                y="132"
+                fontSize="13"
+                fontWeight="600"
+                textAnchor="middle"
+                fill={COLORS.textSecondary}
               >
                 {pt.mes}
               </SvgText>
             </React.Fragment>
           ))}
 
-          <SvgText x="8" y="28" fontSize="8.5" fontWeight="700" fill="#64748B">
+          <SvgText x="24" y="30" fontSize="13" fontWeight="600" textAnchor="end" fill={COLORS.textSecondary}>
             11
           </SvgText>
-          <SvgText x="12" y="114" fontSize="8.5" fontWeight="700" fill="#64748B">
+          <SvgText x="24" y="118" fontSize="13" fontWeight="600" textAnchor="end" fill={COLORS.textSecondary}>
             0
           </SvgText>
         </Svg>
@@ -348,7 +370,7 @@ export default function PerfilPacienteScreen({
             <View
               style={[styles.legendDot, { backgroundColor: COLORS.emerald }]}
             />
-            <Text style={styles.legendText}>Meta MINSA / Control al día</Text>
+            <Text style={styles.legendText}>Control hecho</Text>
           </View>
           <View style={styles.legendItem}>
             <View
@@ -356,45 +378,58 @@ export default function PerfilPacienteScreen({
             />
             <Text style={styles.legendText}>Control faltante</Text>
           </View>
+          <View style={styles.legendItem}>
+            <View style={styles.legendDash} />
+            <Text style={styles.legendText}>Meta MINSA</Text>
+          </View>
         </View>
       </View>
 
       {/* Esquema de vacunación MINSA */}
       <View style={[styles.card, SHADOW.card]}>
-        <View style={styles.sectionHeader}>
-          <View style={styles.titleIconRow}>
-            <Syringe size={17} color={COLORS.primary} />
-            <Text style={styles.sectionTitle}>Esquema de Vacunación MINSA</Text>
+        <View style={styles.titleIconRow}>
+          <Syringe size={18} color={COLORS.primary} />
+          <View style={{ flexShrink: 1 }}>
+            <Text style={styles.sectionTitle}>Vacunas</Text>
+            <Text style={styles.sectionSub}>Esquema nacional MINSA</Text>
           </View>
         </View>
 
-        <View style={styles.progressTrack}>
-          <View
-            style={[
-              styles.progressFill,
-              { width: `${porcentajeProgreso}%` },
-            ]}
-          />
+        <View style={styles.progressBox}>
+          <Text style={styles.progressLabel}>
+            Avance de controles: {paciente.controles_completados} de 11
+          </Text>
+          <View style={styles.progressTrack}>
+            <View
+              style={[
+                styles.progressFill,
+                { width: `${porcentajeProgreso}%` },
+              ]}
+            />
+          </View>
         </View>
 
         {esquemaEvaluado.map((hito) => (
           <View key={hito.etiqueta} style={styles.hitoRow}>
             <View style={styles.hitoIcon}>
               {hito.estado === "APLICADA" ? (
-                <CheckCircle2 size={16} color={COLORS.emerald} />
+                <CheckCircle2 size={18} color={COLORS.emeraldDark} />
               ) : hito.estado === "PRIORITARIA" ? (
-                <AlertTriangle size={16} color={COLORS.danger} />
+                <AlertTriangle size={18} color={COLORS.danger} />
               ) : (
-                <Clock size={16} color={COLORS.warning} />
+                <Clock size={18} color={COLORS.warning} />
               )}
             </View>
 
-            <View style={{ flex: 1 }}>
+            <View style={{ flex: 1, gap: 2 }}>
               <View style={styles.hitoTop}>
                 <Text style={styles.hitoTitle}>{hito.etiqueta}</Text>
                 <StatusBadge label={hito.label} variant={hito.variant} />
               </View>
               <Text style={styles.hitoVacunas}>{hito.vacunas}</Text>
+              {hito.motivo ? (
+                <Text style={styles.hitoMotivo}>{hito.motivo}</Text>
+              ) : null}
             </View>
           </View>
         ))}
@@ -404,215 +439,274 @@ export default function PerfilPacienteScreen({
         style={styles.aiActionBtn}
         onPress={() => onAnalizarConIA(paciente)}
         activeOpacity={0.85}
+        accessibilityRole="button"
       >
-        <Sparkles size={17} color="#FFFFFF" />
+        <Sparkles size={18} color={COLORS.onPrimary} />
         <Text style={styles.aiActionBtnText}>
-          Generar plan catch-up con CuidaMás IA
+          Generar plan para ponerse al día
         </Text>
       </TouchableOpacity>
     </ScrollView>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-  },
-  content: {
-    padding: 16,
-    paddingBottom: 32,
-    gap: 12,
-  },
-  backBtn: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-    alignSelf: "flex-start",
-    paddingVertical: 4,
-  },
-  backText: {
-    fontSize: 13,
-    fontWeight: "700",
-    color: COLORS.primary,
-  },
-  personalBannerTitle: {
-    fontSize: 16,
-    fontWeight: "800",
-    color: COLORS.primaryDark,
-  },
-  card: {
-    backgroundColor: COLORS.surface,
-    borderRadius: RADIUS.lg,
-    padding: 15,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    gap: 10,
-  },
-  profileTop: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 14,
-  },
-  avatarWrap: {
-    position: "relative",
-  },
-  avatarImg: {
-    width: 68,
-    height: 68,
-    borderRadius: 34,
-    borderWidth: 2,
-    borderColor: COLORS.emerald,
-  },
-  avatarFallback: {
-    width: 68,
-    height: 68,
-    borderRadius: 34,
-    alignItems: "center",
-    justifyContent: "center",
-    borderWidth: 2,
-    borderColor: COLORS.border,
-  },
-  avatarInitials: {
-    fontSize: 22,
-    fontWeight: "900",
-  },
-  cameraPill: {
-    position: "absolute",
-    bottom: 0,
-    right: 0,
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: COLORS.primary,
-    alignItems: "center",
-    justifyContent: "center",
-    borderWidth: 2,
-    borderColor: "#FFFFFF",
-  },
-  profileInfo: {
-    flex: 1,
-    gap: 3,
-  },
-  nameRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    flexWrap: "wrap",
-  },
-  patientName: {
-    fontSize: 18,
-    fontWeight: "800",
-    color: COLORS.textPrimary,
-  },
-  profileMeta: {
-    fontSize: 12,
-    color: COLORS.textSecondary,
-  },
-  locRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-    marginTop: 1,
-  },
-  locText: {
-    fontSize: 12,
-    fontWeight: "700",
-    color: COLORS.primaryDark,
-  },
-  ipressText: {
-    fontSize: 12,
-    color: COLORS.textMuted,
-    fontWeight: "600",
-  },
-  sectionHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    gap: 8,
-  },
-  titleIconRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 7,
-    flexShrink: 1,
-  },
-  sectionTitle: {
-    fontSize: 15,
-    fontWeight: "800",
-    color: COLORS.textPrimary,
-  },
-  diagramLegend: {
-    flexDirection: "row",
-    gap: 14,
-  },
-  legendItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 5,
-  },
-  legendDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-  },
-  legendText: {
-    fontSize: 11,
-    color: COLORS.textMuted,
-    fontWeight: "600",
-  },
-  progressTrack: {
-    height: 8,
-    backgroundColor: "#E2E8F0",
-    borderRadius: RADIUS.full,
-    overflow: "hidden",
-  },
-  progressFill: {
-    height: "100%",
-    backgroundColor: COLORS.emerald,
-    borderRadius: RADIUS.full,
-  },
-  hitoRow: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    gap: 10,
-    paddingTop: 8,
-    borderTopWidth: 1,
-    borderTopColor: "#F1F5F9",
-  },
-  hitoIcon: {
-    marginTop: 2,
-  },
-  hitoTop: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    gap: 8,
-    flexWrap: "wrap",
-  },
-  hitoTitle: {
-    fontSize: 13,
-    fontWeight: "800",
-    color: COLORS.textPrimary,
-  },
-  hitoVacunas: {
-    fontSize: 12,
-    color: COLORS.textSecondary,
-    lineHeight: 17,
-    marginTop: 2,
-  },
-  aiActionBtn: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-    backgroundColor: COLORS.primary,
-    paddingVertical: 14,
-    borderRadius: RADIUS.md,
-  },
-  aiActionBtnText: {
-    color: "#FFFFFF",
-    fontSize: 14,
-    fontWeight: "800",
-  },
-});
+const makeStyles = ({ theme, COLORS, RADIUS, TYPE }) => {
+  const altoSecundario = theme.touch.min >= 56 ? 44 : 36;
+  return StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: COLORS.background,
+    },
+    content: {
+      padding: 16,
+      paddingBottom: 32,
+      gap: 12,
+    },
+    backBtn: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 6,
+      alignSelf: "flex-start",
+      minHeight: altoSecundario,
+      paddingRight: 8,
+    },
+    backText: {
+      ...TYPE.label,
+      fontWeight: "700",
+      color: COLORS.primary,
+    },
+    personalBannerTitle: {
+      ...TYPE.title,
+      color: COLORS.primaryDark,
+    },
+    card: {
+      backgroundColor: COLORS.surface,
+      borderRadius: RADIUS.lg,
+      padding: 16,
+      borderWidth: 1,
+      borderColor: COLORS.border,
+      gap: 12,
+    },
+    profileTop: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 14,
+    },
+    avatarWrap: {
+      position: "relative",
+    },
+    avatarImg: {
+      width: 68,
+      height: 68,
+      borderRadius: 34,
+      borderWidth: 2,
+      borderColor: COLORS.emerald,
+    },
+    avatarFallback: {
+      width: 68,
+      height: 68,
+      borderRadius: 34,
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: COLORS.primarySoft,
+      borderWidth: 2,
+      borderColor: COLORS.border,
+    },
+    avatarInitials: {
+      ...TYPE.title,
+      fontWeight: "800",
+      color: COLORS.primaryDark,
+    },
+    cameraPill: {
+      position: "absolute",
+      bottom: 0,
+      right: 0,
+      width: 24,
+      height: 24,
+      borderRadius: 12,
+      backgroundColor: COLORS.primary,
+      alignItems: "center",
+      justifyContent: "center",
+      borderWidth: 2,
+      borderColor: COLORS.surface,
+    },
+    profileInfo: {
+      flex: 1,
+      gap: 4,
+    },
+    patientName: {
+      ...TYPE.title,
+      fontWeight: "800",
+      color: COLORS.textPrimary,
+    },
+    locRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 6,
+    },
+    locText: {
+      ...TYPE.caption,
+      flexShrink: 1,
+      color: COLORS.textSecondary,
+    },
+    datosGrid: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      rowGap: 12,
+      paddingTop: 12,
+      borderTopWidth: 1,
+      borderTopColor: COLORS.surfaceMuted,
+    },
+    dato: {
+      width: "50%",
+      paddingRight: 8,
+      gap: 2,
+    },
+    datoAncho: {
+      width: "100%",
+    },
+    datoEtiqueta: {
+      ...TYPE.caption,
+      color: COLORS.textMuted,
+    },
+    datoValor: {
+      ...TYPE.bodyStrong,
+      color: COLORS.textPrimary,
+    },
+    datoDetalle: {
+      ...TYPE.caption,
+      color: COLORS.textSecondary,
+    },
+    zonaAlerta: {
+      flexDirection: "row",
+      alignItems: "flex-start",
+      gap: 8,
+      backgroundColor: COLORS.dangerSoft,
+      borderWidth: 1,
+      borderColor: `${COLORS.danger}40`,
+      borderRadius: RADIUS.md,
+      paddingHorizontal: 12,
+      paddingVertical: 10,
+    },
+    zonaAlertaText: {
+      ...TYPE.label,
+      flex: 1,
+      color: COLORS.danger,
+    },
+    sectionHeader: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "flex-start",
+      gap: 8,
+    },
+    titleIconRow: {
+      flexDirection: "row",
+      alignItems: "flex-start",
+      gap: 8,
+      flexShrink: 1,
+    },
+    sectionTitle: {
+      ...TYPE.subtitle,
+      color: COLORS.textPrimary,
+    },
+    sectionSub: {
+      ...TYPE.caption,
+      color: COLORS.textSecondary,
+    },
+    diagramLegend: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      columnGap: 16,
+      rowGap: 6,
+    },
+    legendItem: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 6,
+    },
+    legendDot: {
+      width: 10,
+      height: 10,
+      borderRadius: 5,
+    },
+    legendDash: {
+      width: 16,
+      height: 0,
+      borderTopWidth: 2,
+      borderStyle: "dashed",
+      borderColor: COLORS.emerald,
+    },
+    legendText: {
+      ...TYPE.caption,
+      color: COLORS.textSecondary,
+    },
+    progressBox: {
+      gap: 6,
+    },
+    progressLabel: {
+      ...TYPE.caption,
+      color: COLORS.textSecondary,
+    },
+    progressTrack: {
+      height: 8,
+      backgroundColor: COLORS.surfaceMuted,
+      borderRadius: RADIUS.full,
+      overflow: "hidden",
+    },
+    progressFill: {
+      height: "100%",
+      backgroundColor: COLORS.emerald,
+      borderRadius: RADIUS.full,
+    },
+    hitoRow: {
+      flexDirection: "row",
+      alignItems: "flex-start",
+      gap: 10,
+      paddingTop: 12,
+      borderTopWidth: 1,
+      borderTopColor: COLORS.surfaceMuted,
+    },
+    hitoIcon: {
+      marginTop: 2,
+    },
+    hitoTop: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      gap: 8,
+      flexWrap: "wrap",
+    },
+    hitoTitle: {
+      ...TYPE.bodyStrong,
+      color: COLORS.textPrimary,
+    },
+    hitoVacunas: {
+      ...TYPE.caption,
+      fontSize: TYPE.label.fontSize,
+      lineHeight: TYPE.label.lineHeight,
+      color: COLORS.textSecondary,
+    },
+    hitoMotivo: {
+      ...TYPE.caption,
+      color: COLORS.textMuted,
+    },
+    aiActionBtn: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 8,
+      backgroundColor: COLORS.primary,
+      minHeight: theme.touch.min,
+      paddingHorizontal: 16,
+      paddingVertical: 12,
+      borderRadius: RADIUS.md,
+    },
+    aiActionBtnText: {
+      ...TYPE.bodyStrong,
+      fontWeight: "700",
+      flexShrink: 1,
+      textAlign: "center",
+      color: COLORS.onPrimary,
+    },
+  });
+};
