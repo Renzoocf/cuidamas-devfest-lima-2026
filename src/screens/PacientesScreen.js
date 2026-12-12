@@ -271,7 +271,7 @@ export default function PacientesScreen({
         keyExtractor={(item) => item.id}
         renderItem={renderPaciente}
         contentContainerStyle={styles.listContent}
-        showsVerticalScrollIndicator={false}
+        showsVerticalScrollIndicator={Platform.OS === "web"}
         initialNumToRender={5}
         maxToRenderPerBatch={5}
         windowSize={5}

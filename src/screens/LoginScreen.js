@@ -89,7 +89,7 @@ export default function LoginScreen({ onLoginSuccess, onGoRegister }) {
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
+        showsVerticalScrollIndicator={Platform.OS === "web"}
       >
         <View style={[styles.card, SHADOW.card]}>
           {/* Logo Institucional CM */}

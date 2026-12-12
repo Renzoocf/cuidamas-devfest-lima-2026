@@ -315,7 +315,7 @@ export default function RegisterScreen({ onRegisterSuccess, onGoLogin }) {
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
+        showsVerticalScrollIndicator={Platform.OS === "web"}
       >
         <View style={[styles.card, SHADOW.card]}>
           <TouchableOpacity

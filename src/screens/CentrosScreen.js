@@ -449,7 +449,7 @@ export default function CentrosScreen() {
         renderSectionHeader={renderSectionHeader}
         stickySectionHeadersEnabled={false}
         contentContainerStyle={styles.listContent}
-        showsVerticalScrollIndicator={false}
+        showsVerticalScrollIndicator={Platform.OS === "web"}
         initialNumToRender={6}
         maxToRenderPerBatch={6}
         windowSize={5}

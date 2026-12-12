@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { perfilDesdeUsuario } from "../utils/perfilBebe";
 import {
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -253,7 +254,7 @@ export default function DashboardScreen({ onNavigateTab }) {
     <ScrollView
       style={styles.container}
       contentContainerStyle={styles.content}
-      showsVerticalScrollIndicator={false}
+      showsVerticalScrollIndicator={Platform.OS === "web"}
       onLayout={(e) => setAnchoContenido(e.nativeEvent.layout.width)}
     >
       {/* Acciones rápidas */}

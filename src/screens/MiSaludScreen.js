@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
 import {
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -78,7 +79,7 @@ export default function MiSaludScreen({
     <ScrollView
       style={styles.container}
       contentContainerStyle={styles.content}
-      showsVerticalScrollIndicator={false}
+      showsVerticalScrollIndicator={Platform.OS === "web"}
     >
       {/* Saludo y tarjeta resumen del niño */}
       <View style={[styles.heroCard, SHADOW.card]}>

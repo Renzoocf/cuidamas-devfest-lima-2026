@@ -927,7 +927,7 @@ export default function AsistenteIAScreen({
       style={styles.container}
       contentContainerStyle={styles.content}
       keyboardShouldPersistTaps="handled"
-      showsVerticalScrollIndicator={false}
+      showsVerticalScrollIndicator={Platform.OS === "web"}
       onContentSizeChange={() => {
         if (bajarRef.current && hayMensajes) {
           bajarRef.current = false;
@@ -1302,7 +1302,7 @@ export default function AsistenteIAScreen({
       <ScrollView
         style={styles.panel}
         contentContainerStyle={styles.panelContent}
-        showsVerticalScrollIndicator={false}
+        showsVerticalScrollIndicator={Platform.OS === "web"}
       >
         {listaHistorial}
       </ScrollView>
