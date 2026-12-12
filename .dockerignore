@@ -1,0 +1,49 @@
+# VCS / IDE / agentes
+.git
+.github
+.gitignore
+.vscode
+.idea
+.claude
+AGENTS.md
+
+# Dependencias y salidas (se regeneran dentro de la imagen)
+node_modules
+.expo
+dist
+web-build
+*.tsbuildinfo
+.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# Nativos generados (CNG)
+ios
+android
+
+# Secretos y credenciales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.mobileprovision
+
+# Datos crudos (solo se versiona el JSON procesado)
+src/data/data.csv
+
+# Docs y material no necesario para el build
+*.md
+LICENSE
+Logo.jpeg
+Codigo de plantillas
+
+# Docker
+Dockerfile
+compose*.yaml
+docker-compose*.yml
+.dockerignore
