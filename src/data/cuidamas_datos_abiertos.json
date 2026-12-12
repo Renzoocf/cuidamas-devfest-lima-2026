@@ -1,0 +1,2115 @@
+{
+  "fuente": {
+    "entidad": "DIRESA Junín - Datos Abiertos Perú (datosabiertos.gob.pe)",
+    "periodo": "2024-2025",
+    "descripcion": "Controles de Crecimiento y Desarrollo (CRED) en menores de 1 año"
+  },
+  "resumen_estadistico": {
+    "total_registros": 19686,
+    "total_completos": 11896,
+    "total_incompletos": 7790,
+    "porcentaje_brecha": 39.6,
+    "zonas_priorizadas_dengue": [
+      "SATIPO",
+      "CHANCHAMAYO"
+    ],
+    "por_provincia": [
+      {
+        "provincia": "HUANCAYO",
+        "total": 7281,
+        "completos": 4196,
+        "incompletos": 3085,
+        "porcentaje_brecha": 42.4,
+        "zona_priorizada_dengue": false
+      },
+      {
+        "provincia": "SATIPO",
+        "total": 4192,
+        "completos": 2435,
+        "incompletos": 1757,
+        "porcentaje_brecha": 41.9,
+        "zona_priorizada_dengue": true
+      },
+      {
+        "provincia": "CHANCHAMAYO",
+        "total": 3215,
+        "completos": 2056,
+        "incompletos": 1159,
+        "porcentaje_brecha": 36,
+        "zona_priorizada_dengue": true
+      },
+      {
+        "provincia": "TARMA",
+        "total": 1640,
+        "completos": 1092,
+        "incompletos": 548,
+        "porcentaje_brecha": 33.4,
+        "zona_priorizada_dengue": false
+      },
+      {
+        "provincia": "JAUJA",
+        "total": 1022,
+        "completos": 693,
+        "incompletos": 329,
+        "porcentaje_brecha": 32.2,
+        "zona_priorizada_dengue": false
+      },
+      {
+        "provincia": "CHUPACA",
+        "total": 926,
+        "completos": 537,
+        "incompletos": 389,
+        "porcentaje_brecha": 42,
+        "zona_priorizada_dengue": false
+      },
+      {
+        "provincia": "CONCEPCION",
+        "total": 836,
+        "completos": 517,
+        "incompletos": 319,
+        "porcentaje_brecha": 38.2,
+        "zona_priorizada_dengue": false
+      },
+      {
+        "provincia": "JUNIN",
+        "total": 337,
+        "completos": 230,
+        "incompletos": 107,
+        "porcentaje_brecha": 31.8,
+        "zona_priorizada_dengue": false
+      },
+      {
+        "provincia": "YAULI",
+        "total": 237,
+        "completos": 140,
+        "incompletos": 97,
+        "porcentaje_brecha": 40.9,
+        "zona_priorizada_dengue": false
+      }
+    ]
+  },
+  "establecimientos_salud": [
+    {
+      "renipress": "727",
+      "nombre": "LA LIBERTAD",
+      "provincia": "HUANCAYO",
+      "distrito": "HUANCAYO",
+      "categoria": "I-4",
+      "microred": "LA LIBERTAD",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "608",
+      "nombre": "CHILCA",
+      "provincia": "HUANCAYO",
+      "distrito": "EL TAMBO",
+      "categoria": "I-4",
+      "microred": "CHILCA",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "308",
+      "nombre": "HOSPITAL REGIONAL DOCENTE DE MEDICINA TROPICAL DR. JULIO CESAR DEMARINI CARO",
+      "provincia": "HUANCAYO",
+      "distrito": "HUANCAYO",
+      "categoria": "II-1",
+      "microred": "NO PERTENECE A NINGUNA MICRORED",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "432",
+      "nombre": "DE APOYO MANUEL HIGA ARAKAKI",
+      "provincia": "SATIPO",
+      "distrito": "SATIPO",
+      "categoria": "II-1",
+      "microred": "NO PERTENECE A NINGUNA MICRORED",
+      "zona_priorizada_dengue": true
+    },
+    {
+      "renipress": "442",
+      "nombre": "SAN MARTIN DE PANGOA",
+      "provincia": "SATIPO",
+      "distrito": "PANGOA",
+      "categoria": "II-1",
+      "microred": "NO PERTENECE A NINGUNA MICRORED",
+      "zona_priorizada_dengue": true
+    },
+    {
+      "renipress": "434",
+      "nombre": "MAZAMARI",
+      "provincia": "SATIPO",
+      "distrito": "MAZAMARI",
+      "categoria": "I-4",
+      "microred": "MAZAMARI",
+      "zona_priorizada_dengue": true
+    },
+    {
+      "renipress": "340",
+      "nombre": "HOSPITAL DE APOYO PICHANAKI",
+      "provincia": "CHANCHAMAYO",
+      "distrito": "PICHANAQUI",
+      "categoria": "II-1",
+      "microred": "NO PERTENECE A NINGUNA MICRORED",
+      "zona_priorizada_dengue": true
+    },
+    {
+      "renipress": "6703",
+      "nombre": "CIUDAD SATELITE",
+      "provincia": "CHANCHAMAYO",
+      "distrito": "PERENE",
+      "categoria": "I-3",
+      "microred": "CIUDAD SATELITE",
+      "zona_priorizada_dengue": true
+    },
+    {
+      "renipress": "354",
+      "nombre": "SAN RAMON",
+      "provincia": "CHANCHAMAYO",
+      "distrito": "SAN RAMON",
+      "categoria": "I-4",
+      "microred": "SAN RAMON",
+      "zona_priorizada_dengue": true
+    },
+    {
+      "renipress": "520",
+      "nombre": "DE APOYO FELIX MAYORCA SOTO",
+      "provincia": "TARMA",
+      "distrito": "TARMA",
+      "categoria": "II-2",
+      "microred": "NO PERTENECE A NINGUNA MICRORED",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "542",
+      "nombre": "HUASAHUASI",
+      "provincia": "TARMA",
+      "distrito": "HUASAHUASI",
+      "categoria": "I-4",
+      "microred": "HUASAHUASI",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "521",
+      "nombre": "ACOBAMBA",
+      "provincia": "TARMA",
+      "distrito": "ACOBAMBA",
+      "categoria": "I-4",
+      "microred": "ACOBAMBA",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "365",
+      "nombre": "HOSPITAL DOMINGO OLAVEGOYA",
+      "provincia": "JAUJA",
+      "distrito": "JAUJA",
+      "categoria": "II-1",
+      "microred": "NO PERTENECE A NINGUNA MICRORED",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "377",
+      "nombre": "YAUYOS",
+      "provincia": "JAUJA",
+      "distrito": "YAUYOS",
+      "categoria": "I-3",
+      "microred": "HATUN XAUXA",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "379",
+      "nombre": "ACOLLA",
+      "provincia": "JAUJA",
+      "distrito": "ACOLLA",
+      "categoria": "I-3",
+      "microred": "VALLE DE YANAMARCA",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "646",
+      "nombre": "PEDRO SANCHEZ MEZA - CHUPACA",
+      "provincia": "CHUPACA",
+      "distrito": "CHUPACA",
+      "categoria": "I-4",
+      "microred": "CHUPACA",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "655",
+      "nombre": "HUAMANCACA CHICO",
+      "provincia": "CHUPACA",
+      "distrito": "HUAMANCACA CHICO",
+      "categoria": "I-2",
+      "microred": "CHUPACA",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "647",
+      "nombre": "AHUAC",
+      "provincia": "CHUPACA",
+      "distrito": "AHUAC",
+      "categoria": "I-2",
+      "microred": "CHUPACA",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "671",
+      "nombre": "DAVID GUERRERO DUARTE",
+      "provincia": "CONCEPCION",
+      "distrito": "CONCEPCION",
+      "categoria": "I-4",
+      "microred": "CONCEPCION",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "751",
+      "nombre": "ORCOTUNA",
+      "provincia": "CONCEPCION",
+      "distrito": "ORCOTUNA",
+      "categoria": "I-3",
+      "microred": "CONCEPCION",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "690",
+      "nombre": "NUEVE DE JULIO",
+      "provincia": "CONCEPCION",
+      "distrito": "NUEVE DE JULIO",
+      "categoria": "I-1",
+      "microred": "CONCEPCION",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "519",
+      "nombre": "DE APOYO JUNIN",
+      "provincia": "JUNIN",
+      "distrito": "JUNIN",
+      "categoria": "II-1",
+      "microred": "NO PERTENECE A NINGUNA MICRORED",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "537",
+      "nombre": "CARHUAMAYO",
+      "provincia": "JUNIN",
+      "distrito": "CARHUAMAYO",
+      "categoria": "I-3",
+      "microred": "CARHUAMAYO",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "601",
+      "nombre": "ULCUMAYO",
+      "provincia": "JUNIN",
+      "distrito": "ULCUMAYO",
+      "categoria": "I-3",
+      "microred": "ULCUMAYO",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "559",
+      "nombre": "LA OROYA",
+      "provincia": "YAULI",
+      "distrito": "LA OROYA",
+      "categoria": "I-4",
+      "microred": "YAULI-OROYA",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "718",
+      "nombre": "HUALHUAS",
+      "provincia": "YAULI",
+      "distrito": "SANTA ROSA DE SACCO",
+      "categoria": "I-2",
+      "microred": "EL TAMBO",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "566",
+      "nombre": "SANTA ROSA DE SACCO",
+      "provincia": "YAULI",
+      "distrito": "SANTA ROSA DE SACCO",
+      "categoria": "I-3",
+      "microred": "YAULI-OROYA",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "620",
+      "nombre": "HUANCAN",
+      "provincia": "HUANCAYO",
+      "distrito": "HUANCAN",
+      "categoria": "I-3",
+      "microred": "CHILCA",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "609",
+      "nombre": "AZAPAMPA",
+      "provincia": "HUANCAYO",
+      "distrito": "CHILCA",
+      "categoria": "I-2",
+      "microred": "CHILCA",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "705",
+      "nombre": "JUSTICIA PAZ Y VIDA",
+      "provincia": "HUANCAYO",
+      "distrito": "EL TAMBO",
+      "categoria": "I-4",
+      "microred": "EL TAMBO",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "719",
+      "nombre": "PILCOMAYO",
+      "provincia": "HUANCAYO",
+      "distrito": "PILCOMAYO",
+      "categoria": "I-3",
+      "microred": "EL TAMBO",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "443",
+      "nombre": "SAN RAMON DE PANGOA",
+      "provincia": "SATIPO",
+      "distrito": "PANGOA",
+      "categoria": "I-3",
+      "microred": "SAN RAMON DE PANGOA",
+      "zona_priorizada_dengue": true
+    },
+    {
+      "renipress": "611",
+      "nombre": "LA ESPERANZA",
+      "provincia": "HUANCAYO",
+      "distrito": "CHILCA",
+      "categoria": "I-2",
+      "microred": "CHILCA",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "495",
+      "nombre": "RIO  NEGRO",
+      "provincia": "SATIPO",
+      "distrito": "RIO NEGRO",
+      "categoria": "I-3",
+      "microred": "RIO NEGRO-SATIPO",
+      "zona_priorizada_dengue": true
+    },
+    {
+      "renipress": "610",
+      "nombre": "AUQUIMARCA",
+      "provincia": "HUANCAYO",
+      "distrito": "CHILCA",
+      "categoria": "I-3",
+      "microred": "CHILCA",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "726",
+      "nombre": "SICAYA",
+      "provincia": "HUANCAYO",
+      "distrito": "SICAYA",
+      "categoria": "I-3",
+      "microred": "EL TAMBO",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "722",
+      "nombre": "SAN AGUSTIN DE CAJAS",
+      "provincia": "HUANCAYO",
+      "distrito": "SAN AGUSTIN",
+      "categoria": "I-3",
+      "microred": "EL TAMBO",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "714",
+      "nombre": "JUAN PARRA DEL RIEGO",
+      "provincia": "HUANCAYO",
+      "distrito": "EL TAMBO",
+      "categoria": "I-3",
+      "microred": "EL TAMBO",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "724",
+      "nombre": "SAN JERONIMO",
+      "provincia": "HUANCAYO",
+      "distrito": "SAN JERONIMO DE TUNAN",
+      "categoria": "I-3",
+      "microred": "EL TAMBO",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "318",
+      "nombre": "VILLA PERENE",
+      "provincia": "CHANCHAMAYO",
+      "distrito": "PERENE",
+      "categoria": "I-4",
+      "microred": "PERENE",
+      "zona_priorizada_dengue": true
+    },
+    {
+      "renipress": "728",
+      "nombre": "OCOPILLA",
+      "provincia": "HUANCAYO",
+      "distrito": "HUANCAYO",
+      "categoria": "I-3",
+      "microred": "LA LIBERTAD",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "622",
+      "nombre": "HUAYUCACHI",
+      "provincia": "HUANCAYO",
+      "distrito": "HUAYUCACHI",
+      "categoria": "I-3",
+      "microred": "CHILCA",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "630",
+      "nombre": "LA PUNTA",
+      "provincia": "HUANCAYO",
+      "distrito": "SAPALLANGA",
+      "categoria": "I-2",
+      "microred": "CHILCA",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "629",
+      "nombre": "SAPALLANGA",
+      "provincia": "HUANCAYO",
+      "distrito": "SAPALLANGA",
+      "categoria": "I-3",
+      "microred": "CHILCA",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "732",
+      "nombre": "SAN FRANCISCO",
+      "provincia": "HUANCAYO",
+      "distrito": "HUANCAYO",
+      "categoria": "I-2",
+      "microred": "LA LIBERTAD",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "715",
+      "nombre": "RAMIRO PRIALE",
+      "provincia": "HUANCAYO",
+      "distrito": "EL TAMBO",
+      "categoria": "I-1",
+      "microred": "EL TAMBO",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "631",
+      "nombre": "COCHARCAS",
+      "provincia": "HUANCAYO",
+      "distrito": "SAPALLANGA",
+      "categoria": "I-1",
+      "microred": "CHILCA",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "621",
+      "nombre": "HUARI",
+      "provincia": "HUANCAYO",
+      "distrito": "HUANCAN",
+      "categoria": "I-2",
+      "microred": "CHILCA",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "320",
+      "nombre": "PUERTO YURINAKI",
+      "provincia": "CHANCHAMAYO",
+      "distrito": "PERENE",
+      "categoria": "I-3",
+      "microred": "PERENE",
+      "zona_priorizada_dengue": true
+    },
+    {
+      "renipress": "710",
+      "nombre": "INCHO",
+      "provincia": "HUANCAYO",
+      "distrito": "EL TAMBO",
+      "categoria": "I-1",
+      "microred": "EL TAMBO",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "731",
+      "nombre": "PALIAN",
+      "provincia": "HUANCAYO",
+      "distrito": "HUANCAYO",
+      "categoria": "I-2",
+      "microred": "LA LIBERTAD",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "713",
+      "nombre": "BATANYACU",
+      "provincia": "HUANCAYO",
+      "distrito": "EL TAMBO",
+      "categoria": "I-2",
+      "microred": "EL TAMBO",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "729",
+      "nombre": "UÑAS",
+      "provincia": "HUANCAYO",
+      "distrito": "HUANCAYO",
+      "categoria": "I-2",
+      "microred": "LA LIBERTAD",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "473",
+      "nombre": "SAN VICENTE DE CANAAN",
+      "provincia": "SATIPO",
+      "distrito": "RIO TAMBO",
+      "categoria": "I-3",
+      "microred": "PUERTO OCOPA",
+      "zona_priorizada_dengue": true
+    },
+    {
+      "renipress": "711",
+      "nombre": "SAÑOS CHICO",
+      "provincia": "HUANCAYO",
+      "distrito": "EL TAMBO",
+      "categoria": "I-1",
+      "microred": "EL TAMBO",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "439",
+      "nombre": "SAN CRISTOBAL",
+      "provincia": "SATIPO",
+      "distrito": "PANGOA",
+      "categoria": "I-1",
+      "microred": "MAZAMARI",
+      "zona_priorizada_dengue": true
+    },
+    {
+      "renipress": "725",
+      "nombre": "SAN PEDRO DE SAÑO",
+      "provincia": "HUANCAYO",
+      "distrito": "SAÑO",
+      "categoria": "I-2",
+      "microred": "EL TAMBO",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "330",
+      "nombre": "SAN FERNANDO DE KIVINAKI",
+      "provincia": "CHANCHAMAYO",
+      "distrito": "PERENE",
+      "categoria": "I-1",
+      "microred": "PERENE",
+      "zona_priorizada_dengue": true
+    },
+    {
+      "renipress": "709",
+      "nombre": "UMUTO",
+      "provincia": "HUANCAYO",
+      "distrito": "EL TAMBO",
+      "categoria": "I-1",
+      "microred": "EL TAMBO",
+      "zona_priorizada_dengue": false
+    },
+    {
+      "renipress": "720",
+      "nombre": "QUILCAS",
+      "provincia": "HUANCAYO",
+      "distrito": "QUILCAS",
+      "categoria": "I-2",
+      "microred": "EL TAMBO",
+      "zona_priorizada_dengue": false
+    }
+  ],
+  "pacientes_demo": [
+    {
+      "id": "PAC-001",
+      "alias": "Valentina R.",
+      "sexo": "F",
+      "fecha_nac": "5/01/2024",
+      "edad_meses": 11,
+      "peso_nacimiento_g": 3020,
+      "seguro": "SIS",
+      "provincia": "SATIPO",
+      "distrito": "MAZAMARI",
+      "establecimiento_origen": "MAZAMARI",
+      "categoria_establecimiento": "I-4",
+      "zona_priorizada_dengue": true,
+      "controles_completados": 2,
+      "controles_pendientes": 9,
+      "estado_cred": "INCOMPLETO",
+      "historial_cred": [
+        {
+          "mes": 1,
+          "completado": true,
+          "fecha": "5/02/2024"
+        },
+        {
+          "mes": 2,
+          "completado": true,
+          "fecha": "6/03/2024"
+        },
+        {
+          "mes": 3,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 4,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 5,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 6,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 7,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 8,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 9,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 10,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 11,
+          "completado": false,
+          "fecha": null
+        }
+      ]
+    },
+    {
+      "id": "PAC-002",
+      "alias": "Camila S.",
+      "sexo": "F",
+      "fecha_nac": "21/02/2024",
+      "edad_meses": 11,
+      "peso_nacimiento_g": 3150,
+      "seguro": "SIS",
+      "provincia": "SATIPO",
+      "distrito": "RIO NEGRO",
+      "establecimiento_origen": "PUENTE IPOKI",
+      "categoria_establecimiento": "I-2",
+      "zona_priorizada_dengue": true,
+      "controles_completados": 2,
+      "controles_pendientes": 9,
+      "estado_cred": "INCOMPLETO",
+      "historial_cred": [
+        {
+          "mes": 1,
+          "completado": true,
+          "fecha": "22/03/2024"
+        },
+        {
+          "mes": 2,
+          "completado": true,
+          "fecha": "21/04/2024"
+        },
+        {
+          "mes": 3,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 4,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 5,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 6,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 7,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 8,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 9,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 10,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 11,
+          "completado": false,
+          "fecha": null
+        }
+      ]
+    },
+    {
+      "id": "PAC-003",
+      "alias": "Sofía M.",
+      "sexo": "F",
+      "fecha_nac": "19/01/2024",
+      "edad_meses": 11,
+      "peso_nacimiento_g": 2600,
+      "seguro": "SIS",
+      "provincia": "SATIPO",
+      "distrito": "RIO TAMBO",
+      "establecimiento_origen": "POYENI",
+      "categoria_establecimiento": "I-3",
+      "zona_priorizada_dengue": true,
+      "controles_completados": 7,
+      "controles_pendientes": 4,
+      "estado_cred": "INCOMPLETO",
+      "historial_cred": [
+        {
+          "mes": 1,
+          "completado": true,
+          "fecha": "20/02/2024"
+        },
+        {
+          "mes": 2,
+          "completado": true,
+          "fecha": "20/03/2024"
+        },
+        {
+          "mes": 3,
+          "completado": true,
+          "fecha": "20/04/2024"
+        },
+        {
+          "mes": 4,
+          "completado": true,
+          "fecha": "20/05/2024"
+        },
+        {
+          "mes": 5,
+          "completado": true,
+          "fecha": "20/06/2024"
+        },
+        {
+          "mes": 6,
+          "completado": true,
+          "fecha": "19/07/2024"
+        },
+        {
+          "mes": 7,
+          "completado": true,
+          "fecha": "20/08/2024"
+        },
+        {
+          "mes": 8,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 9,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 10,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 11,
+          "completado": false,
+          "fecha": null
+        }
+      ]
+    },
+    {
+      "id": "PAC-004",
+      "alias": "Luciana P.",
+      "sexo": "F",
+      "fecha_nac": "4/01/2024",
+      "edad_meses": 11,
+      "peso_nacimiento_g": 2620,
+      "seguro": "SIS",
+      "provincia": "CHANCHAMAYO",
+      "distrito": "PICHANAQUI",
+      "establecimiento_origen": "BELEN ANAPIARI",
+      "categoria_establecimiento": "I-2",
+      "zona_priorizada_dengue": true,
+      "controles_completados": 2,
+      "controles_pendientes": 9,
+      "estado_cred": "INCOMPLETO",
+      "historial_cred": [
+        {
+          "mes": 1,
+          "completado": true,
+          "fecha": "23/02/2024"
+        },
+        {
+          "mes": 2,
+          "completado": true,
+          "fecha": "1/04/2024"
+        },
+        {
+          "mes": 3,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 4,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 5,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 6,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 7,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 8,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 9,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 10,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 11,
+          "completado": false,
+          "fecha": null
+        }
+      ]
+    },
+    {
+      "id": "PAC-005",
+      "alias": "Mateo C.",
+      "sexo": "M",
+      "fecha_nac": "10/01/2024",
+      "edad_meses": 11,
+      "peso_nacimiento_g": 3950,
+      "seguro": "SIS",
+      "provincia": "CHANCHAMAYO",
+      "distrito": "PICHANAQUI",
+      "establecimiento_origen": "SAN FCO CENTRO KUVIRIANI",
+      "categoria_establecimiento": "I-2",
+      "zona_priorizada_dengue": true,
+      "controles_completados": 7,
+      "controles_pendientes": 4,
+      "estado_cred": "INCOMPLETO",
+      "historial_cred": [
+        {
+          "mes": 1,
+          "completado": true,
+          "fecha": "10/02/2024"
+        },
+        {
+          "mes": 2,
+          "completado": true,
+          "fecha": "11/03/2024"
+        },
+        {
+          "mes": 3,
+          "completado": true,
+          "fecha": "10/04/2024"
+        },
+        {
+          "mes": 4,
+          "completado": true,
+          "fecha": "10/05/2024"
+        },
+        {
+          "mes": 5,
+          "completado": true,
+          "fecha": "10/06/2024"
+        },
+        {
+          "mes": 6,
+          "completado": true,
+          "fecha": "10/07/2024"
+        },
+        {
+          "mes": 7,
+          "completado": true,
+          "fecha": "10/08/2024"
+        },
+        {
+          "mes": 8,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 9,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 10,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 11,
+          "completado": false,
+          "fecha": null
+        }
+      ]
+    },
+    {
+      "id": "PAC-006",
+      "alias": "Isabella T.",
+      "sexo": "F",
+      "fecha_nac": "24/03/2024",
+      "edad_meses": 11,
+      "peso_nacimiento_g": 3155,
+      "seguro": "SIS",
+      "provincia": "CHANCHAMAYO",
+      "distrito": "PERENE",
+      "establecimiento_origen": "ALTO PUMPURIANI",
+      "categoria_establecimiento": "I-1",
+      "zona_priorizada_dengue": true,
+      "controles_completados": 9,
+      "controles_pendientes": 2,
+      "estado_cred": "INCOMPLETO",
+      "historial_cred": [
+        {
+          "mes": 1,
+          "completado": true,
+          "fecha": "24/04/2024"
+        },
+        {
+          "mes": 2,
+          "completado": true,
+          "fecha": "24/05/2024"
+        },
+        {
+          "mes": 3,
+          "completado": true,
+          "fecha": "24/06/2024"
+        },
+        {
+          "mes": 4,
+          "completado": true,
+          "fecha": "24/07/2024"
+        },
+        {
+          "mes": 5,
+          "completado": true,
+          "fecha": "24/08/2024"
+        },
+        {
+          "mes": 6,
+          "completado": true,
+          "fecha": "24/09/2024"
+        },
+        {
+          "mes": 7,
+          "completado": true,
+          "fecha": "10/11/2024"
+        },
+        {
+          "mes": 8,
+          "completado": true,
+          "fecha": "10/12/2024"
+        },
+        {
+          "mes": 9,
+          "completado": true,
+          "fecha": "10/01/2025"
+        },
+        {
+          "mes": 10,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 11,
+          "completado": false,
+          "fecha": null
+        }
+      ]
+    },
+    {
+      "id": "PAC-007",
+      "alias": "Liam V.",
+      "sexo": "M",
+      "fecha_nac": "6/01/2024",
+      "edad_meses": 11,
+      "peso_nacimiento_g": 3475,
+      "seguro": "SIS",
+      "provincia": "HUANCAYO",
+      "distrito": "EL TAMBO",
+      "establecimiento_origen": "AZA",
+      "categoria_establecimiento": "I-1",
+      "zona_priorizada_dengue": false,
+      "controles_completados": 2,
+      "controles_pendientes": 9,
+      "estado_cred": "INCOMPLETO",
+      "historial_cred": [
+        {
+          "mes": 1,
+          "completado": true,
+          "fecha": "12/02/2024"
+        },
+        {
+          "mes": 2,
+          "completado": true,
+          "fecha": "13/03/2024"
+        },
+        {
+          "mes": 3,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 4,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 5,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 6,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 7,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 8,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 9,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 10,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 11,
+          "completado": false,
+          "fecha": null
+        }
+      ]
+    },
+    {
+      "id": "PAC-008",
+      "alias": "Mía C.",
+      "sexo": "F",
+      "fecha_nac": "8/02/2024",
+      "edad_meses": 11,
+      "peso_nacimiento_g": 3175,
+      "seguro": "SIS",
+      "provincia": "HUANCAYO",
+      "distrito": "PILCOMAYO",
+      "establecimiento_origen": "PILCOMAYO",
+      "categoria_establecimiento": "I-3",
+      "zona_priorizada_dengue": false,
+      "controles_completados": 3,
+      "controles_pendientes": 8,
+      "estado_cred": "INCOMPLETO",
+      "historial_cred": [
+        {
+          "mes": 1,
+          "completado": true,
+          "fecha": "15/03/2024"
+        },
+        {
+          "mes": 2,
+          "completado": true,
+          "fecha": "19/04/2024"
+        },
+        {
+          "mes": 3,
+          "completado": true,
+          "fecha": "20/05/2024"
+        },
+        {
+          "mes": 4,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 5,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 6,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 7,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 8,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 9,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 10,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 11,
+          "completado": false,
+          "fecha": null
+        }
+      ]
+    },
+    {
+      "id": "PAC-009",
+      "alias": "Antonella V.",
+      "sexo": "F",
+      "fecha_nac": "9/01/2024",
+      "edad_meses": 11,
+      "peso_nacimiento_g": 2835,
+      "seguro": "SIS",
+      "provincia": "TARMA",
+      "distrito": "TARMA",
+      "establecimiento_origen": "DE APOYO FELIX MAYORCA SOTO",
+      "categoria_establecimiento": "II-2",
+      "zona_priorizada_dengue": false,
+      "controles_completados": 7,
+      "controles_pendientes": 4,
+      "estado_cred": "INCOMPLETO",
+      "historial_cred": [
+        {
+          "mes": 1,
+          "completado": true,
+          "fecha": "11/02/2024"
+        },
+        {
+          "mes": 2,
+          "completado": true,
+          "fecha": "12/03/2024"
+        },
+        {
+          "mes": 3,
+          "completado": true,
+          "fecha": "11/04/2024"
+        },
+        {
+          "mes": 4,
+          "completado": true,
+          "fecha": "11/05/2024"
+        },
+        {
+          "mes": 5,
+          "completado": true,
+          "fecha": "10/06/2024"
+        },
+        {
+          "mes": 6,
+          "completado": true,
+          "fecha": "10/07/2024"
+        },
+        {
+          "mes": 7,
+          "completado": true,
+          "fecha": "10/08/2024"
+        },
+        {
+          "mes": 8,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 9,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 10,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 11,
+          "completado": false,
+          "fecha": null
+        }
+      ]
+    },
+    {
+      "id": "PAC-010",
+      "alias": "Valeria Q.",
+      "sexo": "F",
+      "fecha_nac": "20/01/2024",
+      "edad_meses": 11,
+      "peso_nacimiento_g": 3115,
+      "seguro": "SIS",
+      "provincia": "JAUJA",
+      "distrito": "YAUYOS",
+      "establecimiento_origen": "YAUYOS",
+      "categoria_establecimiento": "I-3",
+      "zona_priorizada_dengue": false,
+      "controles_completados": 6,
+      "controles_pendientes": 5,
+      "estado_cred": "INCOMPLETO",
+      "historial_cred": [
+        {
+          "mes": 1,
+          "completado": true,
+          "fecha": "2/03/2024"
+        },
+        {
+          "mes": 2,
+          "completado": true,
+          "fecha": "1/04/2024"
+        },
+        {
+          "mes": 3,
+          "completado": true,
+          "fecha": "2/05/2024"
+        },
+        {
+          "mes": 4,
+          "completado": true,
+          "fecha": "1/06/2024"
+        },
+        {
+          "mes": 5,
+          "completado": true,
+          "fecha": "1/07/2024"
+        },
+        {
+          "mes": 6,
+          "completado": true,
+          "fecha": "31/07/2024"
+        },
+        {
+          "mes": 7,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 8,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 9,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 10,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 11,
+          "completado": false,
+          "fecha": null
+        }
+      ]
+    },
+    {
+      "id": "PAC-011",
+      "alias": "Santiago R.",
+      "sexo": "M",
+      "fecha_nac": "17/01/2024",
+      "edad_meses": 11,
+      "peso_nacimiento_g": 3310,
+      "seguro": "SIS",
+      "provincia": "CHUPACA",
+      "distrito": "CHUPACA",
+      "establecimiento_origen": "PEDRO SANCHEZ MEZA - CHUPACA",
+      "categoria_establecimiento": "I-4",
+      "zona_priorizada_dengue": false,
+      "controles_completados": 5,
+      "controles_pendientes": 6,
+      "estado_cred": "INCOMPLETO",
+      "historial_cred": [
+        {
+          "mes": 1,
+          "completado": true,
+          "fecha": "21/02/2024"
+        },
+        {
+          "mes": 2,
+          "completado": true,
+          "fecha": "1/04/2024"
+        },
+        {
+          "mes": 3,
+          "completado": true,
+          "fecha": "1/05/2024"
+        },
+        {
+          "mes": 4,
+          "completado": true,
+          "fecha": "1/06/2024"
+        },
+        {
+          "mes": 5,
+          "completado": true,
+          "fecha": "1/07/2024"
+        },
+        {
+          "mes": 6,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 7,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 8,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 9,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 10,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 11,
+          "completado": false,
+          "fecha": null
+        }
+      ]
+    },
+    {
+      "id": "PAC-012",
+      "alias": "Ximena L.",
+      "sexo": "F",
+      "fecha_nac": "8/01/2024",
+      "edad_meses": 11,
+      "peso_nacimiento_g": 2725,
+      "seguro": "SIS",
+      "provincia": "CONCEPCION",
+      "distrito": "ORCOTUNA",
+      "establecimiento_origen": "ORCOTUNA",
+      "categoria_establecimiento": "I-3",
+      "zona_priorizada_dengue": false,
+      "controles_completados": 6,
+      "controles_pendientes": 5,
+      "estado_cred": "INCOMPLETO",
+      "historial_cred": [
+        {
+          "mes": 1,
+          "completado": true,
+          "fecha": "13/02/2024"
+        },
+        {
+          "mes": 2,
+          "completado": true,
+          "fecha": "14/03/2024"
+        },
+        {
+          "mes": 3,
+          "completado": true,
+          "fecha": "13/04/2024"
+        },
+        {
+          "mes": 4,
+          "completado": true,
+          "fecha": "13/05/2024"
+        },
+        {
+          "mes": 5,
+          "completado": true,
+          "fecha": "12/06/2024"
+        },
+        {
+          "mes": 6,
+          "completado": true,
+          "fecha": "12/07/2024"
+        },
+        {
+          "mes": 7,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 8,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 9,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 10,
+          "completado": false,
+          "fecha": null
+        },
+        {
+          "mes": 11,
+          "completado": false,
+          "fecha": null
+        }
+      ]
+    },
+    {
+      "id": "PAC-013",
+      "alias": "Thiago M.",
+      "sexo": "M",
+      "fecha_nac": "5/01/2024",
+      "edad_meses": 11,
+      "peso_nacimiento_g": 3565,
+      "seguro": "SIS",
+      "provincia": "HUANCAYO",
+      "distrito": "HUANCAYO",
+      "establecimiento_origen": "LA LIBERTAD",
+      "categoria_establecimiento": "I-4",
+      "zona_priorizada_dengue": false,
+      "controles_completados": 11,
+      "controles_pendientes": 0,
+      "estado_cred": "COMPLETO",
+      "historial_cred": [
+        {
+          "mes": 1,
+          "completado": true,
+          "fecha": "12/02/2024"
+        },
+        {
+          "mes": 2,
+          "completado": true,
+          "fecha": "13/03/2024"
+        },
+        {
+          "mes": 3,
+          "completado": true,
+          "fecha": "12/04/2024"
+        },
+        {
+          "mes": 4,
+          "completado": true,
+          "fecha": "13/05/2024"
+        },
+        {
+          "mes": 5,
+          "completado": true,
+          "fecha": "12/06/2024"
+        },
+        {
+          "mes": 6,
+          "completado": true,
+          "fecha": "12/07/2024"
+        },
+        {
+          "mes": 7,
+          "completado": true,
+          "fecha": "12/08/2024"
+        },
+        {
+          "mes": 8,
+          "completado": true,
+          "fecha": "11/09/2024"
+        },
+        {
+          "mes": 9,
+          "completado": true,
+          "fecha": "11/10/2024"
+        },
+        {
+          "mes": 10,
+          "completado": true,
+          "fecha": "10/11/2024"
+        },
+        {
+          "mes": 11,
+          "completado": true,
+          "fecha": "10/12/2024"
+        }
+      ]
+    },
+    {
+      "id": "PAC-014",
+      "alias": "Briana H.",
+      "sexo": "F",
+      "fecha_nac": "25/01/2024",
+      "edad_meses": 11,
+      "peso_nacimiento_g": 2955,
+      "seguro": "SIS",
+      "provincia": "HUANCAYO",
+      "distrito": "CHILCA",
+      "establecimiento_origen": "AUQUIMARCA",
+      "categoria_establecimiento": "I-3",
+      "zona_priorizada_dengue": false,
+      "controles_completados": 11,
+      "controles_pendientes": 0,
+      "estado_cred": "COMPLETO",
+      "historial_cred": [
+        {
+          "mes": 1,
+          "completado": true,
+          "fecha": "1/03/2024"
+        },
+        {
+          "mes": 2,
+          "completado": true,
+          "fecha": "31/03/2024"
+        },
+        {
+          "mes": 3,
+          "completado": true,
+          "fecha": "30/04/2024"
+        },
+        {
+          "mes": 4,
+          "completado": true,
+          "fecha": "30/05/2024"
+        },
+        {
+          "mes": 5,
+          "completado": true,
+          "fecha": "29/06/2024"
+        },
+        {
+          "mes": 6,
+          "completado": true,
+          "fecha": "1/08/2024"
+        },
+        {
+          "mes": 7,
+          "completado": true,
+          "fecha": "31/08/2024"
+        },
+        {
+          "mes": 8,
+          "completado": true,
+          "fecha": "30/09/2024"
+        },
+        {
+          "mes": 9,
+          "completado": true,
+          "fecha": "30/10/2024"
+        },
+        {
+          "mes": 10,
+          "completado": true,
+          "fecha": "29/11/2024"
+        },
+        {
+          "mes": 11,
+          "completado": true,
+          "fecha": "29/12/2024"
+        }
+      ]
+    },
+    {
+      "id": "PAC-015",
+      "alias": "Valentina R.",
+      "sexo": "F",
+      "fecha_nac": "6/01/2024",
+      "edad_meses": 11,
+      "peso_nacimiento_g": 3450,
+      "seguro": "SIS",
+      "provincia": "SATIPO",
+      "distrito": "PANGOA",
+      "establecimiento_origen": "ALTO KIATARI",
+      "categoria_establecimiento": "I-1",
+      "zona_priorizada_dengue": true,
+      "controles_completados": 11,
+      "controles_pendientes": 0,
+      "estado_cred": "COMPLETO",
+      "historial_cred": [
+        {
+          "mes": 1,
+          "completado": true,
+          "fecha": "6/02/2024"
+        },
+        {
+          "mes": 2,
+          "completado": true,
+          "fecha": "7/03/2024"
+        },
+        {
+          "mes": 3,
+          "completado": true,
+          "fecha": "6/04/2024"
+        },
+        {
+          "mes": 4,
+          "completado": true,
+          "fecha": "6/05/2024"
+        },
+        {
+          "mes": 5,
+          "completado": true,
+          "fecha": "6/06/2024"
+        },
+        {
+          "mes": 6,
+          "completado": true,
+          "fecha": "6/07/2024"
+        },
+        {
+          "mes": 7,
+          "completado": true,
+          "fecha": "6/08/2024"
+        },
+        {
+          "mes": 8,
+          "completado": true,
+          "fecha": "6/09/2024"
+        },
+        {
+          "mes": 9,
+          "completado": true,
+          "fecha": "6/10/2024"
+        },
+        {
+          "mes": 10,
+          "completado": true,
+          "fecha": "6/11/2024"
+        },
+        {
+          "mes": 11,
+          "completado": true,
+          "fecha": "6/12/2024"
+        }
+      ]
+    },
+    {
+      "id": "PAC-016",
+      "alias": "Camila S.",
+      "sexo": "F",
+      "fecha_nac": "4/01/2024",
+      "edad_meses": 11,
+      "peso_nacimiento_g": 2640,
+      "seguro": "SIS",
+      "provincia": "SATIPO",
+      "distrito": "SATIPO",
+      "establecimiento_origen": "DE APOYO MANUEL HIGA ARAKAKI",
+      "categoria_establecimiento": "II-1",
+      "zona_priorizada_dengue": true,
+      "controles_completados": 11,
+      "controles_pendientes": 0,
+      "estado_cred": "COMPLETO",
+      "historial_cred": [
+        {
+          "mes": 1,
+          "completado": true,
+          "fecha": "4/02/2024"
+        },
+        {
+          "mes": 2,
+          "completado": true,
+          "fecha": "5/03/2024"
+        },
+        {
+          "mes": 3,
+          "completado": true,
+          "fecha": "4/04/2024"
+        },
+        {
+          "mes": 4,
+          "completado": true,
+          "fecha": "4/05/2024"
+        },
+        {
+          "mes": 5,
+          "completado": true,
+          "fecha": "4/06/2024"
+        },
+        {
+          "mes": 6,
+          "completado": true,
+          "fecha": "4/07/2024"
+        },
+        {
+          "mes": 7,
+          "completado": true,
+          "fecha": "4/08/2024"
+        },
+        {
+          "mes": 8,
+          "completado": true,
+          "fecha": "5/09/2024"
+        },
+        {
+          "mes": 9,
+          "completado": true,
+          "fecha": "5/10/2024"
+        },
+        {
+          "mes": 10,
+          "completado": true,
+          "fecha": "5/11/2024"
+        },
+        {
+          "mes": 11,
+          "completado": true,
+          "fecha": "6/12/2024"
+        }
+      ]
+    },
+    {
+      "id": "PAC-017",
+      "alias": "Gael P.",
+      "sexo": "M",
+      "fecha_nac": "4/01/2024",
+      "edad_meses": 11,
+      "peso_nacimiento_g": 4270,
+      "seguro": "SIS",
+      "provincia": "CHANCHAMAYO",
+      "distrito": "PICHANAQUI",
+      "establecimiento_origen": "HOSPITAL DE APOYO PICHANAKI",
+      "categoria_establecimiento": "II-1",
+      "zona_priorizada_dengue": true,
+      "controles_completados": 11,
+      "controles_pendientes": 0,
+      "estado_cred": "COMPLETO",
+      "historial_cred": [
+        {
+          "mes": 1,
+          "completado": true,
+          "fecha": "4/02/2024"
+        },
+        {
+          "mes": 2,
+          "completado": true,
+          "fecha": "5/03/2024"
+        },
+        {
+          "mes": 3,
+          "completado": true,
+          "fecha": "4/04/2024"
+        },
+        {
+          "mes": 4,
+          "completado": true,
+          "fecha": "4/05/2024"
+        },
+        {
+          "mes": 5,
+          "completado": true,
+          "fecha": "4/06/2024"
+        },
+        {
+          "mes": 6,
+          "completado": true,
+          "fecha": "4/07/2024"
+        },
+        {
+          "mes": 7,
+          "completado": true,
+          "fecha": "4/08/2024"
+        },
+        {
+          "mes": 8,
+          "completado": true,
+          "fecha": "4/09/2024"
+        },
+        {
+          "mes": 9,
+          "completado": true,
+          "fecha": "4/10/2024"
+        },
+        {
+          "mes": 10,
+          "completado": true,
+          "fecha": "4/11/2024"
+        },
+        {
+          "mes": 11,
+          "completado": true,
+          "fecha": "4/12/2024"
+        }
+      ]
+    },
+    {
+      "id": "PAC-018",
+      "alias": "Sofía M.",
+      "sexo": "F",
+      "fecha_nac": "7/01/2024",
+      "edad_meses": 11,
+      "peso_nacimiento_g": 3295,
+      "seguro": "SIS",
+      "provincia": "TARMA",
+      "distrito": "TARMA",
+      "establecimiento_origen": "DE APOYO FELIX MAYORCA SOTO",
+      "categoria_establecimiento": "II-2",
+      "zona_priorizada_dengue": false,
+      "controles_completados": 11,
+      "controles_pendientes": 0,
+      "estado_cred": "COMPLETO",
+      "historial_cred": [
+        {
+          "mes": 1,
+          "completado": true,
+          "fecha": "7/02/2024"
+        },
+        {
+          "mes": 2,
+          "completado": true,
+          "fecha": "8/03/2024"
+        },
+        {
+          "mes": 3,
+          "completado": true,
+          "fecha": "7/04/2024"
+        },
+        {
+          "mes": 4,
+          "completado": true,
+          "fecha": "7/05/2024"
+        },
+        {
+          "mes": 5,
+          "completado": true,
+          "fecha": "7/06/2024"
+        },
+        {
+          "mes": 6,
+          "completado": true,
+          "fecha": "7/07/2024"
+        },
+        {
+          "mes": 7,
+          "completado": true,
+          "fecha": "7/08/2024"
+        },
+        {
+          "mes": 8,
+          "completado": true,
+          "fecha": "7/09/2024"
+        },
+        {
+          "mes": 9,
+          "completado": true,
+          "fecha": "7/10/2024"
+        },
+        {
+          "mes": 10,
+          "completado": true,
+          "fecha": "7/11/2024"
+        },
+        {
+          "mes": 11,
+          "completado": true,
+          "fecha": "7/12/2024"
+        }
+      ]
+    },
+    {
+      "id": "PAC-019",
+      "alias": "Luciana P.",
+      "sexo": "F",
+      "fecha_nac": "3/01/2024",
+      "edad_meses": 11,
+      "peso_nacimiento_g": 2705,
+      "seguro": "SIS",
+      "provincia": "JAUJA",
+      "distrito": "JAUJA",
+      "establecimiento_origen": "HOSPITAL DOMINGO OLAVEGOYA",
+      "categoria_establecimiento": "II-1",
+      "zona_priorizada_dengue": false,
+      "controles_completados": 11,
+      "controles_pendientes": 0,
+      "estado_cred": "COMPLETO",
+      "historial_cred": [
+        {
+          "mes": 1,
+          "completado": true,
+          "fecha": "10/02/2024"
+        },
+        {
+          "mes": 2,
+          "completado": true,
+          "fecha": "11/03/2024"
+        },
+        {
+          "mes": 3,
+          "completado": true,
+          "fecha": "10/04/2024"
+        },
+        {
+          "mes": 4,
+          "completado": true,
+          "fecha": "10/05/2024"
+        },
+        {
+          "mes": 5,
+          "completado": true,
+          "fecha": "10/06/2024"
+        },
+        {
+          "mes": 6,
+          "completado": true,
+          "fecha": "10/07/2024"
+        },
+        {
+          "mes": 7,
+          "completado": true,
+          "fecha": "10/08/2024"
+        },
+        {
+          "mes": 8,
+          "completado": true,
+          "fecha": "9/09/2024"
+        },
+        {
+          "mes": 9,
+          "completado": true,
+          "fecha": "9/10/2024"
+        },
+        {
+          "mes": 10,
+          "completado": true,
+          "fecha": "9/11/2024"
+        },
+        {
+          "mes": 11,
+          "completado": true,
+          "fecha": "10/12/2024"
+        }
+      ]
+    },
+    {
+      "id": "PAC-020",
+      "alias": "Lucas H.",
+      "sexo": "M",
+      "fecha_nac": "11/01/2024",
+      "edad_meses": 11,
+      "peso_nacimiento_g": 3415,
+      "seguro": "SIS",
+      "provincia": "JUNIN",
+      "distrito": "ULCUMAYO",
+      "establecimiento_origen": "JACHAHUANCA",
+      "categoria_establecimiento": "I-1",
+      "zona_priorizada_dengue": false,
+      "controles_completados": 11,
+      "controles_pendientes": 0,
+      "estado_cred": "COMPLETO",
+      "historial_cred": [
+        {
+          "mes": 1,
+          "completado": true,
+          "fecha": "11/02/2024"
+        },
+        {
+          "mes": 2,
+          "completado": true,
+          "fecha": "12/03/2024"
+        },
+        {
+          "mes": 3,
+          "completado": true,
+          "fecha": "11/04/2024"
+        },
+        {
+          "mes": 4,
+          "completado": true,
+          "fecha": "11/05/2024"
+        },
+        {
+          "mes": 5,
+          "completado": true,
+          "fecha": "11/06/2024"
+        },
+        {
+          "mes": 6,
+          "completado": true,
+          "fecha": "11/07/2024"
+        },
+        {
+          "mes": 7,
+          "completado": true,
+          "fecha": "11/08/2024"
+        },
+        {
+          "mes": 8,
+          "completado": true,
+          "fecha": "11/09/2024"
+        },
+        {
+          "mes": 9,
+          "completado": true,
+          "fecha": "11/10/2024"
+        },
+        {
+          "mes": 10,
+          "completado": true,
+          "fecha": "11/11/2024"
+        },
+        {
+          "mes": 11,
+          "completado": true,
+          "fecha": "11/12/2024"
+        }
+      ]
+    }
+  ]
+}

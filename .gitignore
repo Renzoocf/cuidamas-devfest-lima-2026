@@ -31,7 +31,11 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
+
+# raw open data CSV (generated JSON is committed instead)
+src/data/data.csv
 
 # typescript
 *.tsbuildinfo
