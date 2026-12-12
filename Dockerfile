@@ -53,6 +53,7 @@ LABEL org.opencontainers.image.title="cuidamas-web" \
       org.opencontainers.image.description="CuidaMás · Seguimiento CRED y Vacunación con IA (DevFest Lima 2026)" \
       org.opencontainers.image.licenses="MIT"
 COPY --link docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --link docker/security-headers.conf /etc/nginx/snippets/security-headers.conf
 COPY --link --from=build --chown=101:101 /app/dist /usr/share/nginx/html
 USER 101
 EXPOSE 8080

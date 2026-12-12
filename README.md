@@ -110,7 +110,7 @@ cuidamas-app/
 
 ## Ejecución con Docker
 
-Requiere Docker Desktop (BuildKit habilitado por defecto). El `Dockerfile` es multi-stage:
+Requiere Docker Desktop (BuildKit habilitado por defecto). Detalle de la arquitectura, las decisiones y las pruebas en [`docs/DOCKER.md`](docs/DOCKER.md). El `Dockerfile` es multi-stage:
 
 | Target    | Qué hace                                                     | Puerto |
 |-----------|--------------------------------------------------------------|--------|
@@ -129,7 +129,13 @@ Abre <http://localhost:8080>. La API key se toma de `EXPO_PUBLIC_GEMINI_API_KEY`
 
 ### Desarrollo (Expo Go en el celular)
 
+```powershell
+# PowerShell (Windows)
+$env:HOST_LAN_IP = "192.168.1.20"; docker compose --profile dev up --build dev
+```
+
 ```bash
+# bash (macOS / Linux)
 HOST_LAN_IP=192.168.1.20 docker compose --profile dev up --build dev
 ```
 
