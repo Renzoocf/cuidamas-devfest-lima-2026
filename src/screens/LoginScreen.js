@@ -10,14 +10,17 @@ import {
   View,
 } from "react-native";
 import { Eye, EyeOff, Lock, Mail, ShieldCheck, Stethoscope, User } from "lucide-react-native";
-import { COLORS, RADIUS, SHADOW } from "../constants/theme";
+import { useThemeTokens } from "../constants/theme";
+import { iniciarSesion } from "../services/usuarios";
 
 export default function LoginScreen({ onLoginSuccess, onGoRegister }) {
+  const { COLORS, SHADOW, styles } = useThemeTokens(makeStyles);
   const [rol, setRol] = useState("paciente");
   const [identificador, setIdentificador] = useState("familia.satipo@cuidamas.pe");
   const [password, setPassword] = useState("123456");
   const [verPassword, setVerPassword] = useState(false);
   const [error, setError] = useState("");
+  const [verificando, setVerificando] = useState(false);
 
   function cambiarRol(nuevoRol) {
     setRol(nuevoRol);
@@ -28,12 +31,36 @@ export default function LoginScreen({ onLoginSuccess, onGoRegister }) {
     );
   }
 
-  function manejarIngreso() {
+  async function manejarIngreso() {
+    if (verificando) return;
     if (!identificador.trim()) {
-      setError("Ingresa tu correo o DNI para continuar.");
+      setError("Ingresa tu DNI o correo para continuar.");
       return;
     }
     setError("");
+
+    // Cuentas creadas en este dispositivo (RegisterScreen): se validan con
+    // documento + contraseña. Si no hay cuenta con ese documento, sigue el
+    // ingreso demo de siempre.
+    if (rol === "paciente") {
+      setVerificando(true);
+      let cuenta = null;
+      try {
+        cuenta = await iniciarSesion(identificador, password);
+      } catch {
+        cuenta = null;
+      }
+      setVerificando(false);
+      if (cuenta) {
+        onLoginSuccess(cuenta);
+        return;
+      }
+      if (cuenta === false) {
+        setError("Documento o contraseña incorrectos.");
+        return;
+      }
+    }
+
     onLoginSuccess({
       nombre: identificador.includes("@")
         ? identificador.split("@")[0]
@@ -62,7 +89,7 @@ export default function LoginScreen({ onLoginSuccess, onGoRegister }) {
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
+        showsVerticalScrollIndicator={Platform.OS === "web"}
       >
         <View style={[styles.card, SHADOW.card]}>
           {/* Logo Institucional CM */}
@@ -128,16 +155,17 @@ export default function LoginScreen({ onLoginSuccess, onGoRegister }) {
           </View>
 
           <View style={styles.fieldGroup}>
-            <Text style={styles.label}>Correo institucional / DNI</Text>
+            <Text style={styles.label}>DNI o correo</Text>
             <View style={styles.inputBox}>
               <Mail size={17} color={COLORS.textMuted} />
               <TextInput
                 style={styles.input}
-                placeholder="Ej: usuario@minsa.gob.pe o DNI"
+                placeholder="Ej: 71234567 o usuario@minsa.gob.pe"
                 placeholderTextColor={COLORS.textMuted}
                 autoCapitalize="none"
                 value={identificador}
                 onChangeText={setIdentificador}
+                accessibilityLabel="DNI o correo"
               />
             </View>
           </View>
@@ -153,10 +181,15 @@ export default function LoginScreen({ onLoginSuccess, onGoRegister }) {
                 secureTextEntry={!verPassword}
                 value={password}
                 onChangeText={setPassword}
+                accessibilityLabel="Contraseña"
               />
               <TouchableOpacity
                 onPress={() => setVerPassword(!verPassword)}
                 style={styles.eyeBtn}
+                accessibilityRole="button"
+                accessibilityLabel={
+                  verPassword ? "Ocultar contraseña" : "Mostrar contraseña"
+                }
               >
                 {verPassword ? (
                   <EyeOff size={18} color={COLORS.textMuted} />
@@ -172,7 +205,10 @@ export default function LoginScreen({ onLoginSuccess, onGoRegister }) {
           <TouchableOpacity
             style={styles.primaryBtn}
             onPress={manejarIngreso}
+            disabled={verificando}
             activeOpacity={0.85}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: verificando, busy: verificando }}
           >
             <Text style={styles.primaryBtnText}>Aceptar</Text>
           </TouchableOpacity>
@@ -217,7 +253,8 @@ export default function LoginScreen({ onLoginSuccess, onGoRegister }) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = ({ COLORS, RADIUS, SHADOW }) =>
+  StyleSheet.create({
   root: {
     flex: 1,
     backgroundColor: COLORS.background,
@@ -275,7 +312,7 @@ const styles = StyleSheet.create({
   },
   roleSwitch: {
     flexDirection: "row",
-    backgroundColor: "#F1F5F9",
+    backgroundColor: COLORS.surfaceMuted,
     padding: 4,
     borderRadius: RADIUS.md,
     gap: 4,

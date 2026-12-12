@@ -105,3 +105,38 @@ cuidamas-app/
      ```bash
      npx expo start --web
      ```
+
+---
+
+## Ejecución con Docker
+
+Requiere Docker Desktop (BuildKit habilitado por defecto). Detalle de la arquitectura, las decisiones y las pruebas en [`docs/DOCKER.md`](docs/DOCKER.md). El `Dockerfile` es multi-stage:
+
+| Target    | Qué hace                                                     | Puerto |
+|-----------|--------------------------------------------------------------|--------|
+| `runtime` | `expo export --platform web` servido por nginx sin privilegios | 8080   |
+| `dev`     | Servidor Metro/Expo con hot reload (Expo Go + web)           | 8081   |
+
+### Web de producción
+
+```bash
+docker compose up --build web
+```
+
+Abre <http://localhost:8080>. La API key se toma de `EXPO_PUBLIC_GEMINI_API_KEY` (del `.env` o del entorno) y se pasa como **BuildKit secret**, así no queda en las capas ni en `docker history`.
+
+> ⚠️ Toda variable `EXPO_PUBLIC_*` queda **incrustada en el bundle JS** que descarga el navegador. No publiques esta imagen con una key real: usa una key restringida o mueve la llamada a un backend/proxy.
+
+### Desarrollo (Expo Go en el celular)
+
+```powershell
+# PowerShell (Windows)
+$env:HOST_LAN_IP = "192.168.1.20"; docker compose --profile dev up --build dev
+```
+
+```bash
+# bash (macOS / Linux)
+HOST_LAN_IP=192.168.1.20 docker compose --profile dev up --build dev
+```
+
+`HOST_LAN_IP` es la IP de tu PC en la red Wi‑Fi (en Windows: `ipconfig`). Escanea el QR con Expo Go; el celular y la PC deben estar en la misma red. Los cambios en el código se recargan en caliente (bind mount con polling).

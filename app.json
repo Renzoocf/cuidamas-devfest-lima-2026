@@ -19,6 +19,14 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "CuidaMás usa tu ubicación solo para mostrarte los establecimientos de salud más cercanos."
+        }
+      ]
+    ]
   }
 }
