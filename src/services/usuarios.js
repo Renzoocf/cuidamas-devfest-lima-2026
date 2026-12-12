@@ -74,6 +74,7 @@ export async function registrarUsuario({
   ubicacionAproximada = null, // { lat, lng } redondeados, opcional
   contrasena,
   aceptaAvisos = false,
+  bebe = null, // { nombre, sexo, fechaNacimiento, controles, seguro }
 }) {
   const doc = limpiarDocumento(documento);
   const lista = await listarUsuarios();
@@ -91,6 +92,15 @@ export async function registrarUsuario({
     distrito: distrito || null,
     ubicacionAproximada,
     aceptaAvisos: Boolean(aceptaAvisos),
+    bebe: bebe
+      ? {
+          nombre: String(bebe.nombre || "").trim(),
+          sexo: bebe.sexo || null,
+          fechaNacimiento: bebe.fechaNacimiento || null,
+          controles: Number(bebe.controles) || 0,
+          seguro: bebe.seguro || null,
+        }
+      : null,
     rol: "paciente",
     creado: Date.now(),
     sal,

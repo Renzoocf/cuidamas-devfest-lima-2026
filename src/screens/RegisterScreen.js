@@ -13,6 +13,8 @@ import {
 import * as Location from "expo-location";
 import {
   ArrowLeft,
+  Baby,
+  Calendar,
   Check,
   Eye,
   EyeOff,
@@ -20,7 +22,9 @@ import {
   Info,
   LocateFixed,
   Lock,
+  Minus,
   Phone,
+  Plus,
   Square,
   User,
   UserPlus,
@@ -29,6 +33,12 @@ import { useThemeTokens } from "../constants/theme";
 import datosAbiertos from "../data/cuidamas_datos_abiertos.json";
 import { lugar, titulo } from "../utils/formato";
 import { resumirUbicacion } from "../utils/geo";
+import {
+  CONTROLES_PRIMER_ANO,
+  SEGUROS,
+  formatearFechaEscrita,
+  validarBebe,
+} from "../utils/perfilBebe";
 import {
   TIPOS_DOCUMENTO,
   documentoValido,
@@ -84,6 +94,12 @@ export default function RegisterScreen({ onRegisterSuccess, onGoLogin }) {
   const [avisoUbicacion, setAvisoUbicacion] = useState(null); // { tipo: "ok" | "error", texto }
   const [contrasena, setContrasena] = useState("");
   const [confirmar, setConfirmar] = useState("");
+  // Datos del bebé (se guardan solo en este dispositivo)
+  const [bebeNombre, setBebeNombre] = useState("");
+  const [bebeSexo, setBebeSexo] = useState(null);
+  const [bebeFecha, setBebeFecha] = useState("");
+  const [bebeControles, setBebeControles] = useState(0);
+  const [bebeSeguro, setBebeSeguro] = useState(null);
   const [verContrasena, setVerContrasena] = useState(false);
   const [verConfirmar, setVerConfirmar] = useState(false);
   const [errores, setErrores] = useState({});
@@ -199,6 +215,19 @@ export default function RegisterScreen({ onRegisterSuccess, onGoLogin }) {
       e.distrito = "Elige tu distrito.";
     }
 
+    const eb = validarBebe({
+      nombre: bebeNombre,
+      sexo: bebeSexo,
+      fechaNacimiento: bebeFecha,
+      controles: bebeControles,
+      seguro: bebeSeguro,
+    });
+    if (eb.nombre) e.bebeNombre = eb.nombre;
+    if (eb.sexo) e.bebeSexo = eb.sexo;
+    if (eb.fecha) e.bebeFecha = eb.fecha;
+    if (eb.controles) e.bebeControles = eb.controles;
+    if (eb.seguro) e.bebeSeguro = eb.seguro;
+
     if (contrasena.length < 6) {
       e.contrasena = "La contraseña debe tener al menos 6 caracteres.";
     }
@@ -232,6 +261,13 @@ export default function RegisterScreen({ onRegisterSuccess, onGoLogin }) {
         ubicacionAproximada,
         contrasena,
         aceptaAvisos,
+        bebe: {
+          nombre: bebeNombre.trim(),
+          sexo: bebeSexo,
+          fechaNacimiento: bebeFecha,
+          controles: bebeControles,
+          seguro: bebeSeguro,
+        },
       });
     } catch (err) {
       setErrorGeneral(
@@ -490,6 +526,142 @@ export default function RegisterScreen({ onRegisterSuccess, onGoLogin }) {
             ) : null}
           </View>
 
+          {/* Datos del bebé */}
+          <View style={styles.seccionBebe}>
+            <View style={styles.seccionBebeHeader}>
+              <Baby size={20} color={COLORS.primary} />
+              <Text style={styles.seccionBebeTitulo}>Datos de tu bebé</Text>
+            </View>
+            <Text style={styles.help}>
+              Con esto armamos su carné y su plan de controles. El nombre no se
+              envía al asistente de IA.
+            </Text>
+
+            <View style={styles.fieldGroup}>
+              <Text style={styles.label}>Nombre de tu bebé</Text>
+              <View style={[styles.inputBox, errores.bebeNombre && styles.inputBoxError]}>
+                <Baby size={iconoSize} color={COLORS.textMuted} />
+                <TextInput
+                  style={styles.input}
+                  placeholder="Ej: Luana"
+                  placeholderTextColor={COLORS.textMuted}
+                  autoCapitalize="words"
+                  value={bebeNombre}
+                  onChangeText={(t) => {
+                    setBebeNombre(t);
+                    limpiarError("bebeNombre");
+                  }}
+                  accessibilityLabel="Nombre de tu bebé"
+                />
+              </View>
+              {renderError(errores.bebeNombre)}
+            </View>
+
+            <View style={styles.fieldGroup}>
+              <Text style={styles.label}>Es</Text>
+              <View style={styles.chipRow}>
+                {[
+                  { id: "F", etiqueta: "Niña" },
+                  { id: "M", etiqueta: "Niño" },
+                ].map((o) =>
+                  renderChip({
+                    key: o.id,
+                    etiqueta: o.etiqueta,
+                    activo: bebeSexo === o.id,
+                    onPress: () => {
+                      setBebeSexo(o.id);
+                      limpiarError("bebeSexo");
+                    },
+                    accesible: `Sexo del bebé: ${o.etiqueta}`,
+                  })
+                )}
+              </View>
+              {renderError(errores.bebeSexo)}
+            </View>
+
+            <View style={styles.fieldGroup}>
+              <Text style={styles.label}>Fecha de nacimiento</Text>
+              <View style={[styles.inputBox, errores.bebeFecha && styles.inputBoxError]}>
+                <Calendar size={iconoSize} color={COLORS.textMuted} />
+                <TextInput
+                  style={styles.input}
+                  placeholder="DD/MM/AAAA"
+                  placeholderTextColor={COLORS.textMuted}
+                  keyboardType="number-pad"
+                  maxLength={10}
+                  value={bebeFecha}
+                  onChangeText={(t) => {
+                    setBebeFecha(formatearFechaEscrita(t));
+                    limpiarError("bebeFecha");
+                    limpiarError("bebeControles");
+                  }}
+                  accessibilityLabel="Fecha de nacimiento del bebé, día, mes y año"
+                />
+              </View>
+              {renderError(errores.bebeFecha)}
+            </View>
+
+            <View style={styles.fieldGroup}>
+              <Text style={styles.label}>¿Cuántos controles CRED mensuales ya tuvo?</Text>
+              <View style={styles.stepper}>
+                <TouchableOpacity
+                  style={[styles.stepperBtn, bebeControles <= 0 && styles.stepperBtnOff]}
+                  onPress={() => {
+                    setBebeControles((n) => Math.max(0, n - 1));
+                    limpiarError("bebeControles");
+                  }}
+                  disabled={bebeControles <= 0}
+                  accessibilityRole="button"
+                  accessibilityLabel="Un control menos"
+                >
+                  <Minus size={20} color={COLORS.primary} />
+                </TouchableOpacity>
+                <View style={styles.stepperValor} accessibilityLiveRegion="polite">
+                  <Text style={styles.stepperNumero}>{bebeControles}</Text>
+                  <Text style={styles.stepperDe}>de {CONTROLES_PRIMER_ANO}</Text>
+                </View>
+                <TouchableOpacity
+                  style={[
+                    styles.stepperBtn,
+                    bebeControles >= CONTROLES_PRIMER_ANO && styles.stepperBtnOff,
+                  ]}
+                  onPress={() => {
+                    setBebeControles((n) => Math.min(CONTROLES_PRIMER_ANO, n + 1));
+                    limpiarError("bebeControles");
+                  }}
+                  disabled={bebeControles >= CONTROLES_PRIMER_ANO}
+                  accessibilityRole="button"
+                  accessibilityLabel="Un control más"
+                >
+                  <Plus size={20} color={COLORS.primary} />
+                </TouchableOpacity>
+              </View>
+              <Text style={styles.help}>
+                Si no estás segura o seguro, revisa su carné. Puedes dejarlo en 0.
+              </Text>
+              {renderError(errores.bebeControles)}
+            </View>
+
+            <View style={styles.fieldGroup}>
+              <Text style={styles.label}>Seguro de salud</Text>
+              <View style={styles.chipRow}>
+                {SEGUROS.map((o) =>
+                  renderChip({
+                    key: o.id,
+                    etiqueta: o.etiqueta,
+                    activo: bebeSeguro === o.id,
+                    onPress: () => {
+                      setBebeSeguro(o.id);
+                      limpiarError("bebeSeguro");
+                    },
+                    accesible: `Seguro: ${o.etiqueta}`,
+                  })
+                )}
+              </View>
+              {renderError(errores.bebeSeguro)}
+            </View>
+          </View>
+
           {/* Contraseña */}
           <View style={styles.fieldGroup}>
             <Text style={styles.label}>Contraseña</Text>
@@ -746,6 +918,51 @@ const makeStyles = ({ theme, COLORS, RADIUS, TYPE }) => {
       color: COLORS.textPrimary,
     },
     optional: {
+      ...TYPE.caption,
+      color: COLORS.textMuted,
+    },
+    seccionBebe: {
+      gap: 14,
+      paddingTop: 16,
+      borderTopWidth: 1,
+      borderTopColor: COLORS.border,
+    },
+    seccionBebeHeader: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+    },
+    seccionBebeTitulo: {
+      ...TYPE.subtitle,
+      color: COLORS.textPrimary,
+    },
+    stepper: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 12,
+    },
+    stepperBtn: {
+      width: theme.touch.min,
+      height: theme.touch.min,
+      borderRadius: RADIUS.md,
+      borderWidth: 1,
+      borderColor: COLORS.border,
+      backgroundColor: COLORS.primarySoft,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    stepperBtnOff: {
+      opacity: 0.4,
+    },
+    stepperValor: {
+      minWidth: 72,
+      alignItems: "center",
+    },
+    stepperNumero: {
+      ...TYPE.title,
+      color: COLORS.textPrimary,
+    },
+    stepperDe: {
       ...TYPE.caption,
       color: COLORS.textMuted,
     },

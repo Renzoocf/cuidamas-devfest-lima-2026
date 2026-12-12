@@ -189,7 +189,8 @@ function compactarPaciente(p) {
   if (!p) return null;
   const hechos = (p.historial_cred || []).filter((h) => h.completado);
   return {
-    alias: p.alias,
+    // El nombre real de un bebé registrado no sale del dispositivo.
+    alias: p.origen === "registro" ? "tu bebé" : p.alias,
     sexo: p.sexo,
     edad_meses: p.edad_meses,
     seguro: p.seguro,

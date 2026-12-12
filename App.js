@@ -30,6 +30,7 @@ import DashboardScreen from "./src/screens/DashboardScreen";
 import MiSaludScreen from "./src/screens/MiSaludScreen";
 import PacientesScreen from "./src/screens/PacientesScreen";
 import PerfilPacienteScreen from "./src/screens/PerfilPacienteScreen";
+import { perfilDesdeUsuario } from "./src/utils/perfilBebe";
 import AsistenteIAScreen from "./src/screens/AsistenteIAScreen";
 import CentrosScreen from "./src/screens/CentrosScreen";
 
@@ -66,6 +67,9 @@ export default function App() {
 
   const pacientePersonal = useMemo(() => {
     if (!usuario) return datosAbiertos.pacientes_demo[0];
+    // Cuenta registrada con datos del bebé: su propio perfil.
+    const propio = perfilDesdeUsuario(usuario);
+    if (propio) return propio;
     const prov = (usuario.provincia || "SATIPO").toUpperCase();
     return (
       datosAbiertos.pacientes_demo.find(
@@ -81,6 +85,11 @@ export default function App() {
     setTabActiva("inicio");
     setPacientePerfil(null);
     if (datosUsuario.rol === "paciente") {
+      const propio = perfilDesdeUsuario(datosUsuario);
+      if (propio) {
+        setPacienteSeleccionado(propio);
+        return;
+      }
       const prov = (datosUsuario.provincia || "SATIPO").toUpperCase();
       const asignado =
         datosAbiertos.pacientes_demo.find(

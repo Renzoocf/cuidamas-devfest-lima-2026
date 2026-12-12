@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { perfilDesdeUsuario } from "../utils/perfilBebe";
 import {
   ScrollView,
   StyleSheet,
@@ -550,6 +551,7 @@ export default function DashboardScreen({ onNavigateTab }) {
             <View style={ancho && styles.listaAncha}>
               {familias.map((f, i) => {
                 const registrada = fechaCorta(f.creado);
+                const bebe = perfilDesdeUsuario(f);
                 return (
                   <View
                     key={f.id || f.documento || i}
@@ -563,6 +565,16 @@ export default function DashboardScreen({ onNavigateTab }) {
                       <Text style={styles.filaMeta}>
                         {lugar(f.distrito, f.provincia) || "Sin ubicación"}
                       </Text>
+                      {bebe ? (
+                        <Text style={styles.filaMeta}>
+                          Bebé de {bebe.edad_meses}{" "}
+                          {bebe.edad_meses === 1 ? "mes" : "meses"} · CRED{" "}
+                          {bebe.controles_completados} de 11
+                          {bebe.controles_pendientes > 0
+                            ? ` · ${bebe.controles_pendientes} pendientes`
+                            : " · completo"}
+                        </Text>
+                      ) : null}
                       <Text style={styles.filaMeta}>
                         Teléfono: {enmascararTelefono(f.telefono)}
                         {registrada ? ` · Registro: ${registrada}` : ""}
