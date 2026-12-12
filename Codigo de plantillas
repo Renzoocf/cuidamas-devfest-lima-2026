@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CuidaMás - Prevención CRED y Vacunación MINSA (8 Pantallas Figma)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F3F4F6;
+    }
+    .screen-card {
+      width: 340px;
+      height: 730px;
+      background-color: #FFFFFF;
+      border-radius: 30px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.07);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="p-10 flex flex-row gap-8 items-start overflow-x-auto">
+
+  <!-- ==================== 1. SPLASH ==================== -->
+  <div class="flex flex-col gap-2">
+    <span class="text-xs font-semibold text-slate-400 pl-1">1</span>
+    <div id="screen-1-splash" class="screen-card items-center justify-center p-6 relative">
+      <div class="flex flex-col items-center text-center">
+        <!-- Logo SVG CM -->
+        <svg width="104" height="68" viewBox="0 0 110 72" fill="none">
+          <path d="M44 16C34 10 18 14 14 28C10 42 18 56 34 58C42 59 48 55 51 50" stroke="#0A3D7A" stroke-width="8.5" stroke-linecap="round"/>
+          <path d="M12 24C8 35 12 49 23 55" stroke="#0A3D7A" stroke-width="4" stroke-linecap="round"/>
+          <path d="M52 46L60 22L70 54L82 16L90 52H100" stroke="#10B981" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M90 16C90 10 96 6 102 6C102 12 98 18 90 16Z" fill="#10B981"/>
+        </svg>
+        <div class="text-2xl font-extrabold tracking-tight mt-2">
+          <span class="text-[#0A3D7A]">Cuida</span><span class="text-[#10B981]">Más</span>
+        </div>
+        <p class="text-[11px] font-semibold text-slate-600 mt-1">Prevención CRED y Vacunación - MINSA</p>
+        <p class="text-[10px] text-slate-400 mt-0.5">Salud y Bienestar • ODS 3</p>
+      </div>
+
+      <div class="absolute bottom-8 flex items-center gap-1.5 text-[10px] font-semibold text-slate-500">
+        <span class="inline-flex w-3.5 h-2.5 overflow-hidden rounded-[1px] border border-slate-200">
+          <span class="w-1 bg-red-600 h-full"></span>
+          <span class="w-1.5 bg-white h-full"></span>
+          <span class="w-1 bg-red-600 h-full"></span>
+        </span>
+        <span>Perú</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. LOGIN ==================== -->
+  <div class="flex flex-col gap-2">
+    <span class="text-xs font-semibold text-slate-400 pl-1">2</span>
+    <div id="screen-2-login" class="screen-card p-6">
+      <div class="pt-5 flex flex-col items-center">
+        <svg width="72" height="48" viewBox="0 0 110 72" fill="none">
+          <path d="M44 16C34 10 18 14 14 28C10 42 18 56 34 58C42 59 48 55 51 50" stroke="#0A3D7A" stroke-width="8.5" stroke-linecap="round"/>
+          <path d="M52 46L60 22L70 54L82 16L90 52H100" stroke="#10B981" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M90 16C90 10 96 6 102 6C102 12 98 18 90 16Z" fill="#10B981"/>
+        </svg>
+        <div class="text-base font-extrabold mt-1">
+          <span class="text-[#0A3D7A]">Cuida</span><span class="text-[#10B981]">Más</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3.5 my-auto">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Iniciar sesión</h2>
+          <p class="text-[11px] text-slate-400 mt-0.5">Accede al seguimiento CRED y vacunación infantil.</p>
+        </div>
+
+        <div class="flex flex-col gap-3 mt-1">
+          <div>
+            <label class="text-[10px] font-semibold text-slate-500">Correo institucional / DNI</label>
+            <input type="text" placeholder="personal.salud@minsa.gob.pe" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-700 mt-1 focus:outline-none" />
+          </div>
+          <div>
+            <label class="text-[10px] font-semibold text-slate-500">Contraseña</label>
+            <input type="password" value="••••••••••" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-700 mt-1 focus:outline-none" />
+          </div>
+          <div class="text-right">
+            <span class="text-[10px] font-semibold text-[#0A3D7A]">¿Olvidó su contraseña?</span>
+          </div>
+        </div>
+
+        <button class="w-full bg-[#0A3D7A] text-white font-bold py-2.5 rounded-full text-xs mt-1">
+          Aceptar
+        </button>
+
+        <div class="flex items-center gap-2 my-0.5">
+          <div class="h-px bg-slate-200 flex-1"></div>
+          <span class="text-[10px] text-slate-400">o</span>
+          <div class="h-px bg-slate-200 flex-1"></div>
+        </div>
+
+        <button class="w-full border border-slate-200 text-slate-700 font-semibold py-2.5 rounded-full text-[11px] flex items-center justify-center gap-2">
+          <span class="font-extrabold text-blue-600">G</span>
+          Iniciar sesión con Google
+        </button>
+      </div>
+
+      <p class="text-center text-[10px] text-slate-400 pb-1">
+        ¿No tienes cuenta? <span class="text-[#0A3D7A] font-bold">Regístrate</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== 3. ONBOARDING ==================== -->
+  <div class="flex flex-col gap-2">
+    <span class="text-xs font-semibold text-slate-400 pl-1">3</span>
+    <div id="screen-3-onboarding" class="screen-card">
+      <div class="h-[340px] bg-gradient-to-b from-[#059669] to-[#10B981] flex flex-col items-center justify-center p-6 text-white text-center relative">
+        <div class="w-32 h-32 rounded-full bg-white/15 flex items-center justify-center mb-3">
+          <div class="w-20 h-20 rounded-2xl bg-white text-[#0A3D7A] flex flex-col items-center justify-center shadow-sm">
+            <span class="text-xs font-bold text-[#10B981]">MINSA</span>
+            <span class="text-base font-extrabold">CRED</span>
+          </div>
+        </div>
+        <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">ODS 3 • Salud Infantil</span>
+      </div>
+
+      <div class="p-6 flex-1 flex flex-col justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">¡Seguimiento CRED al día!</h2>
+          <p class="text-[11px] text-slate-400 mt-0.5">Monitorea el crecimiento y desarrollo infantil.</p>
+
+          <ul class="mt-4 flex flex-col gap-2 text-[11px] font-medium text-slate-600">
+            <li class="flex items-center gap-2">
+              <span class="text-[#10B981] font-bold">↗</span> Control de crecimiento (CRED)
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-[#0A3D7A] font-bold">🔔</span> Alertas de vacunación oportuna
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-[#10B981] font-bold">✦</span> Plan catch-up con IA para dosis faltantes
+            </li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <button class="w-full bg-[#10B981] text-white font-bold py-2.5 rounded-full text-[11px] tracking-wider">
+            SIGUIENTE
+          </button>
+          <div class="flex justify-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#0A3D7A]"></span>
+            <span class="w-2 h-2 rounded-full bg-slate-200"></span>
+            <span class="w-2 h-2 rounded-full bg-slate-200"></span>
+            <span class="w-2 h-2 rounded-full bg-slate-200"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. INICIO / DASHBOARD MINSA ==================== -->
+  <div class="flex flex-col gap-2">
+    <span class="text-xs font-semibold text-slate-400 pl-1">4</span>
+    <div id="screen-4-dashboard" class="screen-card">
+      <div>
+        <!-- Header Azul Marino MINSA -->
+        <div class="bg-[#0A3D7A] px-4 py-3.5 flex items-center justify-between text-white">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-[#10B981] flex items-center justify-center font-extrabold text-sm">
+              CM
+            </div>
+            <div>
+              <p class="text-sm font-extrabold leading-tight">CuidaMás</p>
+              <p class="text-[9px] text-blue-100">Prevención CRED y Vacunación - MINSA</p>
+            </div>
+          </div>
+          <span class="bg-[#072B57] border border-blue-400/30 text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+            <span class="text-[#10B981]">🛡</span> ODS 3
+          </span>
+        </div>
+
+        <div class="p-4">
+          <h3 class="text-xs font-extrabold text-slate-800">Estado de Pacientes</h3>
+          <div class="grid grid-cols-3 gap-2 mt-2 text-center">
+            <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-2.5">
+              <p class="text-lg font-extrabold text-[#0A3D7A]">20</p>
+              <p class="text-[10px] font-semibold text-slate-500">Pacientes</p>
+            </div>
+            <div class="bg-rose-50/70 border border-rose-100 rounded-xl p-2.5">
+              <p class="text-lg font-extrabold text-rose-600">12</p>
+              <p class="text-[10px] font-semibold text-slate-500">Incompletos</p>
+            </div>
+            <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-2.5">
+              <p class="text-lg font-extrabold text-[#10B981]">8</p>
+              <p class="text-[10px] font-semibold text-slate-500">Completos</p>
+            </div>
+          </div>
+
+          <h3 class="text-xs font-extrabold text-slate-800 mt-4">Alerta Epidemiológica</h3>
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 mt-2 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-bold text-rose-700">⚠ Zona priorizada Dengue / Fiebre Amarilla</p>
+              <p class="text-[10px] text-rose-500 mt-0.5">Satipo • Mazamari • Río Negro</p>
+            </div>
+            <span class="text-rose-400 font-bold">›</span>
+          </div>
+
+          <h3 class="text-xs font-extrabold text-slate-800 mt-4">Mis Tareas de Hoy</h3>
+          <div class="flex flex-col gap-2 mt-2">
+            <div class="border border-slate-200 rounded-xl p-3 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] font-bold text-slate-800">Control CRED programado</p>
+                <p class="text-[10px] text-slate-400">12 menores con controles pendientes</p>
+              </div>
+              <span class="text-slate-300 font-bold">›</span>
+            </div>
+            <div class="border border-slate-200 rounded-xl p-3 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] font-bold text-slate-800">Campaña de Vacunación</p>
+                <p class="text-[10px] text-slate-400">Seguimiento nominal IPRESS</p>
+              </div>
+              <span class="text-slate-300 font-bold">›</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Nav -->
+      <div class="border-t border-slate-100 px-5 py-2.5 flex justify-between text-[10px] font-semibold text-slate-400">
+        <div class="flex flex-col items-center text-[#0A3D7A] font-bold"><span>📊</span><span>Inicio</span></div>
+        <div class="flex flex-col items-center"><span>👶</span><span>Pacientes</span></div>
+        <div class="flex flex-col items-center"><span>✦</span><span>IA</span></div>
+        <div class="flex flex-col items-center"><span>🏥</span><span>Centros</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. PACIENTES (TU PLANTILLA EXACTA) ==================== -->
+  <div class="flex flex-col gap-2">
+    <span class="text-xs font-semibold text-slate-400 pl-1">5</span>
+    <div id="screen-5-pacientes" class="screen-card bg-slate-50">
+      <div>
+        <!-- Header Azul Marino -->
+        <div class="bg-[#0A3D7A] px-4 py-3.5 flex items-center justify-between text-white">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-[#10B981] flex items-center justify-center font-extrabold text-sm">
+              CM
+            </div>
+            <div>
+              <p class="text-sm font-extrabold leading-tight">CuidaMás</p>
+              <p class="text-[9px] text-blue-100">Prevención CRED y Vacunación - MINSA</p>
+            </div>
+          </div>
+          <span class="bg-[#072B57] border border-blue-400/30 text-[10px] font-bold px-2.5 py-1 rounded-full">
+            🛡 ODS 3
+          </span>
+        </div>
+
+        <!-- Tabs Filtros -->
+        <div class="bg-white px-3 py-2.5 flex gap-1.5 overflow-x-auto border-b border-slate-100 text-[10px] font-bold">
+          <span class="bg-[#0A3D7A] text-white px-3 py-1 rounded-full whitespace-nowrap">Todos (20)</span>
+          <span class="bg-slate-100 text-slate-600 px-3 py-1 rounded-full whitespace-nowrap">Incompletos (12)</span>
+          <span class="bg-slate-100 text-slate-600 px-3 py-1 rounded-full whitespace-nowrap">Completos (8)</span>
+        </div>
+
+        <!-- Tarjeta Paciente 1 -->
+        <div class="p-3 flex flex-col gap-2.5">
+          <div class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-xs">
+            <p class="text-[10px] text-slate-500">IPRESS origen: <strong class="text-slate-700">MAZAMARI (I-4)</strong></p>
+            <div class="bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-semibold px-2.5 py-1 rounded-lg mt-1.5">
+              ⚠ Zona priorizada Dengue / Fiebre Amarilla
+            </div>
+            <p class="text-[10px] font-semibold text-slate-500 mt-2">Historial CRED (Mes 1 al 11)</p>
+            <div class="grid grid-cols-11 gap-1 mt-1 text-center text-[9px] font-bold">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 rounded py-0.5">1</span>
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 rounded py-0.5">2</span>
+              <span class="bg-rose-50 text-rose-600 border border-rose-200 rounded py-0.5">3</span>
+              <span class="bg-rose-50 text-rose-600 border border-rose-200 rounded py-0.5">4</span>
+              <span class="bg-rose-50 text-rose-600 border border-rose-200 rounded py-0.5">5</span>
+              <span class="bg-rose-50 text-rose-600 border border-rose-200 rounded py-0.5">6</span>
+              <span class="bg-rose-50 text-rose-600 border border-rose-200 rounded py-0.5">7</span>
+              <span class="bg-rose-50 text-rose-600 border border-rose-200 rounded py-0.5">8</span>
+              <span class="bg-rose-50 text-rose-600 border border-rose-200 rounded py-0.5">9</span>
+              <span class="bg-rose-50 text-rose-600 border border-rose-200 rounded py-0.5">10</span>
+              <span class="bg-rose-50 text-rose-600 border border-rose-200 rounded py-0.5">11</span>
+            </div>
+            <button class="w-full bg-[#0A3D7A] text-white font-bold py-2 rounded-xl text-[10px] mt-2.5">
+              ✦ Analizar historial y plan catch-up con IA
+            </button>
+          </div>
+
+          <!-- Tarjeta Paciente 2 (Camila S.) -->
+          <div class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-xs">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-extrabold text-slate-900">Camila S. <span class="font-normal text-[10px] text-slate-400">(PAC-002)</span></p>
+              <span class="bg-amber-50 text-amber-700 border border-amber-200 text-[9px] font-bold px-2 py-0.5 rounded-full">CRED Incompleto</span>
+            </div>
+            <p class="text-[10px] text-slate-500 mt-0.5">📍 SATIPO • RIO NEGRO</p>
+            <p class="text-[10px] text-slate-600 mt-1">Seguro: <strong>SIS</strong> &nbsp; Edad: <strong>11 meses</strong> &nbsp; Controles: <strong>2/11</strong></p>
+            <p class="text-[10px] text-slate-500 mt-0.5">IPRESS origen: <strong class="text-slate-700">PUENTE IPOKI (I-2)</strong></p>
+
+            <div class="bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-semibold px-2.5 py-1 rounded-lg mt-1.5">
+              ⚠ Zona priorizada Dengue / Fiebre Amarilla
+            </div>
+
+            <p class="text-[10px] font-semibold text-slate-500 mt-2">Historial CRED (Mes 1 al 11)</p>
+            <div class="grid grid-cols-11 gap-1 mt-1 text-center text-[9px] font-bold">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 rounded py-0.5">1</span>
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 rounded py-0.5">2</span>
+              <span class="bg-rose-50 text-rose-600 border border-rose-200 rounded py-0.5">3</span>
+              <span class="bg-rose-50 text-rose-600 border border-rose-200 rounded py-0.5">4</span>
+              <span class="bg-rose-50 text-rose-600 border border-rose-200 rounded py-0.5">5</span>
+              <span class="bg-rose-50 text-rose-600 border border-rose-200 rounded py-0.5">6</span>
+              <span class="bg-rose-50 text-rose-600 border border-rose-200 rounded py-0.5">7</span>
+              <span class="bg-rose-50 text-rose-600 border border-rose-200 rounded py-0.5">8</span>
+              <span class="bg-rose-50 text-rose-600 border border-rose-200 rounded py-0.5">9</span>
+              <span class="bg-rose-50 text-rose-600 border border-rose-200 rounded py-0.5">10</span>
+              <span class="bg-rose-50 text-rose-600 border border-rose-200 rounded py-0.5">11</span>
+            </div>
+
+            <button class="w-full bg-[#0A3D7A] text-white font-bold py-2 rounded-xl text-[10px] mt-2.5">
+              ✦ Analizar historial y plan catch-up con IA
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Nav -->
+      <div class="bg-white border-t border-slate-100 px-5 py-2.5 flex justify-between text-[10px] font-semibold text-slate-400">
+        <div class="flex flex-col items-center"><span>📊</span><span>Inicio</span></div>
+        <div class="flex flex-col items-center text-[#0A3D7A] font-bold"><span>👶</span><span>Pacientes</span></div>
+        <div class="flex flex-col items-center"><span>✦</span><span>IA</span></div>
+        <div class="flex flex-col items-center"><span>🏥</span><span>Centros</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. PLAN CATCH-UP IA ==================== -->
+  <div class="flex flex-col gap-2">
+    <span class="text-xs font-semibold text-slate-400 pl-1">6</span>
+    <div id="screen-6-ia" class="screen-card">
+      <div>
+        <div class="bg-[#0A3D7A] px-4 py-4 flex items-center gap-2.5 text-white">
+          <span class="font-bold">‹</span>
+          <h3 class="text-xs font-extrabold">Plan Catch-Up IA • Camila S.</h3>
+        </div>
+
+        <div class="p-4 flex flex-col gap-3">
+          <div>
+            <p class="text-xs font-extrabold text-slate-800">Dosis pendientes detectadas</p>
+            <p class="text-[10px] text-slate-400">5 vacunas y 9 controles CRED retrasados</p>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl p-3.5 flex items-center justify-between">
+            <div>
+              <span class="text-[9px] font-bold uppercase text-[#0A3D7A] bg-blue-50 px-2 py-0.5 rounded">Semana 1</span>
+              <p class="text-xs font-extrabold text-slate-800 mt-1">Pentavalente (Dosis 3)</p>
+              <p class="text-[10px] text-slate-400">Aplicar junto con Control CRED Mes 11</p>
+            </div>
+            <span class="w-6 h-6 rounded-full bg-[#10B981] text-white text-xs flex items-center justify-center font-bold">✓</span>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl p-3.5 flex items-center justify-between">
+            <div>
+              <span class="text-[9px] font-bold uppercase text-[#0A3D7A] bg-blue-50 px-2 py-0.5 rounded">Semana 1</span>
+              <p class="text-xs font-extrabold text-slate-800 mt-1">Neumococo (Dosis 3)</p>
+              <p class="text-[10px] text-slate-400">Programar en IPRESS Puente Ipoki</p>
+            </div>
+            <span class="w-6 h-6 rounded-full bg-[#10B981] text-white text-xs flex items-center justify-center font-bold">✓</span>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl p-3.5 flex items-center justify-between">
+            <div>
+              <span class="text-[9px] font-bold uppercase text-amber-700 bg-amber-50 px-2 py-0.5 rounded">Prioridad Zona</span>
+              <p class="text-xs font-extrabold text-slate-800 mt-1">Antiamarílica (15 meses)</p>
+              <p class="text-[10px] text-slate-400">Alerta Satipo / Río Negro</p>
+            </div>
+            <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-400 text-xs flex items-center justify-center font-bold">•</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 pt-0 flex flex-col gap-2">
+        <button class="w-full bg-[#0A3D7A] text-white font-bold py-2.5 rounded-xl text-xs">
+          ✦ Generar Plan de Recuperación
+        </button>
+        <button class="w-full border border-slate-300 text-slate-700 font-bold py-2.5 rounded-xl text-xs">
+          Programar Cita de Vacunación
+        </button>
+
+        <div class="border-t border-slate-100 pt-2.5 mt-1 flex justify-between text-[10px] font-semibold text-slate-400">
+          <div class="flex flex-col items-center"><span>📊</span><span>Inicio</span></div>
+          <div class="flex flex-col items-center"><span>👶</span><span>Pacientes</span></div>
+          <div class="flex flex-col items-center text-[#0A3D7A] font-bold"><span>✦</span><span>IA</span></div>
+          <div class="flex flex-col items-center"><span>🏥</span><span>Centros</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. CENTROS DE SALUD IPRESS ==================== -->
+  <div class="flex flex-col gap-2">
+    <span class="text-xs font-semibold text-slate-400 pl-1">7</span>
+    <div id="screen-7-centros" class="screen-card">
+      <div>
+        <div class="bg-[#0A3D7A] px-4 py-4 text-white text-center">
+          <h3 class="text-xs font-extrabold">Centros de Salud IPRESS</h3>
+        </div>
+
+        <div class="p-4 flex flex-col gap-3">
+          <div class="border border-slate-200 rounded-xl px-3 py-2 text-[11px] text-slate-400">
+            🔍 Buscar IPRESS / Centro de Salud
+          </div>
+
+          <!-- Mapa Simulado -->
+          <div class="h-28 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col items-center justify-center relative overflow-hidden">
+            <span class="bg-white px-3 py-1 rounded-full text-[10px] font-extrabold text-[#0A3D7A] shadow-xs">
+              📍 Red de Salud Satipo • Mazamari
+            </span>
+          </div>
+
+          <p class="text-[11px] font-extrabold text-slate-800">Centros cercanos</p>
+
+          <div class="border border-slate-200 rounded-2xl p-3">
+            <p class="text-xs font-extrabold text-slate-900">IPRESS PUENTE IPOKI (I-2)</p>
+            <p class="text-[10px] text-[#10B981] font-semibold mt-0.5">Stock vacunas: Alto • 1.2 km</p>
+            <div class="grid grid-cols-2 gap-2 mt-2.5 text-[10px] font-bold text-[#0A3D7A]">
+              <button class="border border-slate-200 py-1.5 rounded-lg">📍 Ver dirección</button>
+              <button class="border border-slate-200 py-1.5 rounded-lg">📞 Contactar</button>
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl p-3">
+            <p class="text-xs font-extrabold text-slate-900">IPRESS MAZAMARI (I-4)</p>
+            <p class="text-[10px] text-[#10B981] font-semibold mt-0.5">Stock vacunas: Completo • 4.5 km</p>
+            <div class="grid grid-cols-2 gap-2 mt-2.5 text-[10px] font-bold text-[#0A3D7A]">
+              <button class="border border-slate-200 py-1.5 rounded-lg">📍 Ver dirección</button>
+              <button class="border border-slate-200 py-1.5 rounded-lg">📞 Contactar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Nav -->
+      <div class="border-t border-slate-100 px-5 py-2.5 flex justify-between text-[10px] font-semibold text-slate-400">
+        <div class="flex flex-col items-center"><span>📊</span><span>Inicio</span></div>
+        <div class="flex flex-col items-center"><span>👶</span><span>Pacientes</span></div>
+        <div class="flex flex-col items-center"><span>✦</span><span>IA</span></div>
+        <div class="flex flex-col items-center text-[#0A3D7A] font-bold"><span>🏥</span><span>Centros</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. FICHA CRED ==================== -->
+  <div class="flex flex-col gap-2">
+    <span class="text-xs font-semibold text-slate-400 pl-1">8</span>
+    <div id="screen-8-ficha" class="screen-card">
+      <div>
+        <div class="bg-[#0A3D7A] px-4 py-4 flex items-center gap-2.5 text-white">
+          <span class="font-bold">‹</span>
+          <h3 class="text-xs font-extrabold">Camila S. • Ficha CRED</h3>
+        </div>
+
+        <div class="p-4 flex flex-col gap-3">
+          <!-- Datos menor -->
+          <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-100">
+            <div class="w-10 h-10 rounded-full bg-amber-100 text-[#0A3D7A] font-extrabold text-xs flex items-center justify-center">
+              CS
+            </div>
+            <div>
+              <p class="text-xs font-extrabold text-slate-900">Camila S. <span class="font-normal text-slate-400">(PAC-002)</span></p>
+              <p class="text-[10px] text-slate-500">Edad: 11 meses • Cobertura: SIS</p>
+            </div>
+          </div>
+
+          <!-- Curva de crecimiento -->
+          <div class="border border-slate-200 rounded-2xl p-3">
+            <p class="text-[10px] font-bold text-slate-600 mb-1">Curva de Crecimiento (Peso / Edad)</p>
+            <svg width="260" height="75" viewBox="0 0 260 75" fill="none">
+              <path d="M10 65 Q 120 45, 250 18" stroke="#10B981" stroke-width="2.5" fill="none"/>
+              <path d="M10 55 Q 120 35, 250 10" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+              <circle cx="95" cy="46" r="4" fill="#0A3D7A"/>
+            </svg>
+          </div>
+
+          <!-- Esquema de Vacunación -->
+          <p class="text-xs font-extrabold text-slate-800">Esquema de Vacunación</p>
+          <div class="flex flex-col gap-2 text-[11px]">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-1.5">
+              <span class="text-slate-700 font-medium">A los 2 meses (Pentavalente 1)</span>
+              <span class="text-[#10B981] font-bold">✓</span>
+            </div>
+            <div class="flex justify-between items-center border-b border-slate-100 pb-1.5">
+              <span class="text-slate-700 font-medium">A los 4 meses (Pentavalente 2)</span>
+              <span class="text-[#10B981] font-bold">✓</span>
+            </div>
+            <div class="flex justify-between items-center border-b border-slate-100 pb-1.5">
+              <span class="text-slate-700 font-medium">A los 6 meses (Incompleto)</span>
+              <span class="text-amber-500 font-bold">⚠</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-700 font-medium">A los 7–11 meses (Pendiente)</span>
+              <span class="text-rose-500 font-bold">⚠</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Nav -->
+      <div class="border-t border-slate-100 px-5 py-2.5 flex justify-between text-[10px] font-semibold text-slate-400">
+        <div class="flex flex-col items-center"><span>📊</span><span>Inicio</span></div>
+        <div class="flex flex-col items-center text-[#0A3D7A] font-bold"><span>👶</span><span>Pacientes</span></div>
+        <div class="flex flex-col items-center"><span>✦</span><span>IA</span></div>
+        <div class="flex flex-col items-center"><span>🏥</span><span>Centros</span></div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
